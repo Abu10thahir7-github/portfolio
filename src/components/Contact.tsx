@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { Icon, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { Mail, MapPin, Phone, Send } from 'lucide-react';
 import { site } from '@/lib/data';
 import {
   FacebookIcon,
@@ -18,6 +18,8 @@ type Status = 'idle' | 'loading' | 'success' | 'error';
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>('idle');
+  const [errorMsg, setErrorMsg] = useState('');
+  const [needsConfirm, setNeedsConfirm] = useState(false);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -31,10 +33,14 @@ export default function Contact() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
-      if (!res.ok) throw new Error('Request failed');
+      const j = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(j.error || 'Request failed');
+      setErrorMsg('');
+      setNeedsConfirm(Boolean(j.verify));
       setStatus('success');
       form.reset();
-    } catch {
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : '');
       setStatus('error');
     }
   }
@@ -144,6 +150,10 @@ export default function Contact() {
               className="w-full rounded-lg border border-border bg-surface-2 px-4 py-3 text-sm outline-none focus:border-accent"
             />
           </div>
+          <div className="hidden" aria-hidden="true">
+            <label htmlFor="website">Website</label>
+            <input id="website" name="website" tabIndex={-1} autoComplete="off" />
+          </div>
           <div className="sm:col-span-2">
             <label htmlFor="subject" className="mb-1.5 block text-sm text-muted">
               Subject
@@ -180,12 +190,14 @@ export default function Contact() {
             </button>
             {status === 'success' && (
               <p role="status" className="mt-3 text-sm text-accent">
-                Thanks — your message has been sent.
+                {needsConfirm
+                  ? 'Almost done. Check your inbox and click the confirmation link to deliver your message.'
+                  : 'Thanks — your message has been sent.'}
               </p>
             )}
             {status === 'error' && (
               <p role="alert" className="mt-3 text-sm text-red-400">
-                Something went wrong. Please try again or email me directly.
+                {errorMsg || 'Something went wrong. Please try again or email me directly.'}
               </p>
             )}
           </div>

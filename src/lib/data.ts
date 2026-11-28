@@ -249,7 +249,7 @@ export const projects: Project[] = [
     ],
     description:
       'Football platform providing live match scores, fixtures, standings and football-focused information.',
-    categories: ['UI/UX', 'Web'],
+    categories: ['UI/UX', 'Web', 'Learning'],
     color: '#0ea5e9',
     year: '2026',
     technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Football API'],
@@ -344,7 +344,7 @@ export const projects: Project[] = [
     image: '/images/tools-image/velonto.webp',
     description:
       'Food delivery platform featuring restaurant discovery, food browsing and ordering experiences.',
-    categories: ['UI/UX', 'Web'],
+    categories: ['UI/UX', 'Web', 'Learning'],
     color: '#f97316',
     year: '2024',
     technologies: ['React', 'Node.js', 'Express.js', 'MongoDB'],
@@ -429,7 +429,7 @@ export const projects: Project[] = [
     image: '/images/tools-image/adidas.webp',
     description:
       'Animation-focused concept website featuring smooth interactions and modern motion design.',
-    categories: ['UI/UX', 'Web'],
+    categories: ['UI/UX', 'Web', 'Learning'],
     color: '#111827',
     year: '2025',
     technologies: ['React', 'GSAP', 'JavaScript', 'CSS'],
@@ -554,8 +554,7 @@ export const projects: Project[] = [
           items: ['VS Code', 'Git', 'GitHub', 'Vercel'],
         },
       ],
-
-      sections: {
+  sections: {
         overview: [
           {
             title: 'Introduction & Objectives',
@@ -724,7 +723,7 @@ export const projects: Project[] = [
     ],
     description:
       'A modern travel and tourism website offering visa assistance, flight bookings, holiday packages and personalized travel services.',
-    categories: ['UI/UX', 'Web'],
+    categories: ['UI/UX', 'Web' , "Freelance"],
     color: '#0ea5e9',
     year: '2025',
     technologies: ['Next.js', 'React', 'Tailwind CSS', 'JavaScript'],
@@ -907,7 +906,7 @@ export const projects: Project[] = [
     image: '/images/tools-image/trendzio.webp',
     description:
       'E-commerce platform with product browsing, shopping cart functionality and a modern shopping experience.',
-    categories: ['Freelance'],
+    categories: ['Freelance' , 'UI/UX' , 'Web'],
     color: '#22c55e',
     year: '2025',
     technologies: ['React', 'Node.js', 'Express.js', 'MongoDB'],
@@ -919,7 +918,7 @@ export const projects: Project[] = [
     image: '/images/tools-image/bismi-events.webp',
     description:
       'Event management website concept for discovering, planning and booking event services.',
-    categories: ['UI/UX', 'Web'],
+    categories: ['UI/UX', 'Web', 'Freelance'],
     color: '#ef4444',
     year: '2024',
     technologies: ['React', 'Tailwind CSS', 'Figma'],
@@ -1616,4 +1615,4 @@ export const nav = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export const hasCaseStudy = (p: Project) => p.categories.includes('UI/UX') || !!p.caseStudy;
+export const hasCaseStudy = (p: Project) => p.categories.includes('UI/UX');
