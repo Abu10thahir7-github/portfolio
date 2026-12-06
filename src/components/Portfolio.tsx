@@ -89,7 +89,7 @@ export default function Portfolio() {
               </Link>
 
               {/* Body stretches so every card ends at the same height */}
-              <div className="flex flex-1 flex-col p-5">
+              <div className="flex flex-1 flex-col p-3">
                 <div className="flex items-start justify-between gap-3">
                   <h3 className="line-clamp-1 font-semibold">{project.name}</h3>
                   <span className="shrink-0 font-mono-tech text-xs text-muted">{project.year}</span>
@@ -100,11 +100,11 @@ export default function Portfolio() {
                 </p>
 
                 {/* mt-auto pushes the links to the bottom of every card */}
-                <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border pt-4 text-sm font-medium">
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-x-1 gap-y-2 border-t border-border pt-4 text-[12px] font-medium">
                   {caseStudy ? (
                     <Link
                       href={`/work/${project.slug}`}
-                      className="inline-flex items-center gap-1 text-accent hover:underline"
+                      className="inline-flex items-center bg-accent-dim/50 px-2 py-1 rounded-2xl gap-1 text-accent hover:underline"
                     >
                       Case Study <ArrowUpRight size={14} aria-hidden />
                     </Link>

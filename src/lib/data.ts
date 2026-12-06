@@ -189,12 +189,18 @@ export const skills = {
 };
 
 export type Category = 'UI/UX' | 'Web' | 'Freelance' | 'Learning';
+export type FontSample = {
+  name: string;      // any Google Font name, exactly as spelled on fonts.google.com
+  usage: string;
+  weight?: number;   // optional, only if the font has that weight
+};
 export type CaseBlock = {
   title: string;
   text?: string;
   list?: string[];
-  images?: string[]; // paths in /public
-  colors?: { name: string; hex: string }[]; // for the color palette
+  images?: string[];
+  colors?: { name: string; hex: string }[];
+  fonts?: FontSample[]; // new
 };
 
 export type CaseSectionKey =
@@ -233,6 +239,261 @@ export type Project = {
   repo?: string; // GitHub link, useful for learning projects
 };
 export const projects: Project[] = [
+  {
+    slug: 'sadikvh-portfolio',
+    name: 'Sadik VH Portfolio',
+    image: '/images/sadik-portfolio/sadik-portfolio-thum.png',
+    gallery: [
+      '/images/sadik-portfolio/sadik-portfolio-thum.png',
+      '/images/sadik-portfolio/sadik-wareframe.png',
+      '/images/sadik-portfolio/responsive.png',
+    ],
+    description:
+      'A cinematic personal portfolio website for Muhammed Sadik VH, showcasing his work as a Video Editor and Videographer. The website highlights video editing projects, creative services, software skills, and contact information through a modern dark interface with immersive animations and video previews.',
+    categories: ['Freelance', 'Web', 'UI/UX'],
+    color: '#af1819',
+    year: '2026',
+    technologies: [
+      'Astro',
+      'TypeScript',
+      'Tailwind CSS 4',
+      'HTML5',
+      'CSS3',
+      'JavaScript',
+      'Lenis',
+      'Astro Sitemap',
+    ],
+    featured: true,
+    link: 'https://sadikvh.vercel.app',
+    repo: 'https://github.com/Abu10thahir7-github/sadikvh-porfolio',
+    figma: '',
+    behance:
+      'https://www.behance.net/gallery/259423215/Creative-Video-Editor-Videographer-Portfolio-Website/modules/1519438085',
+
+    caseStudy: {
+      role: 'Frontend Developer',
+      duration: 'Not specified',
+      tools: ['VS Code', 'Figma - not documented', 'Git', 'GitHub', 'Astro', 'TypeScript'],
+
+      stack: [
+        {
+          group: 'Frontend',
+          items: ['Astro', 'TypeScript', 'HTML5', 'CSS3', 'Tailwind CSS 4'],
+        },
+        {
+          group: 'Animation & Interaction',
+          items: [
+            'CSS Animations',
+            'Lenis Smooth Scrolling',
+            'Scroll-based Effects',
+            'Responsive Navigation',
+          ],
+        },
+        {
+          group: 'SEO & Optimization',
+          items: [
+            'Astro Sitemap',
+            'Open Graph Metadata',
+            'Twitter Cards',
+            'Schema.org Structured Data',
+            'Responsive Images',
+          ],
+        },
+        {
+          group: 'Development Tools',
+          items: ['Git', 'GitHub', 'VS Code', 'npm'],
+        },
+      ],
+
+      sections: {
+        overview: [
+          {
+            title: 'Project Overview',
+            text: 'Sadik VH Portfolio is a personal portfolio website created to present the creative work and professional services of Muhammed Sadik VH, a Video Editor and Videographer from Kerala, India. The website provides a cinematic experience where visitors can explore his profile, editing skills, services, video projects, and contact information.',
+          },
+          {
+            title: 'Highlights',
+            list: [
+              'Personal portfolio for a video editor and videographer',
+              'Cinematic dark-themed visual design',
+              'Video-based project showcase',
+              'Dedicated services and skills sections',
+              'Direct email and WhatsApp contact options',
+            ],
+          },
+        ],
+
+        research: [
+          {
+            title: 'UX Research',
+            text: 'A separate UX research process, user interviews, competitor analysis, and usability research documentation were not available in the repository.',
+          },
+          {
+            title: 'Audience & Goals',
+            list: [
+              'Target audience: creators, brands, and potential clients',
+              'Website purpose: showcase creative work and professional services',
+              'Research documentation: Not specified',
+            ],
+          },
+        ],
+
+        ux: [
+          {
+            title: 'User Flow & Wireframes',
+            images: [
+              '/images/soccer90x/Score90X-User-Flow-Diagram.png',
+              '/images/soccer90x/Score90X-Wireframes.png',
+            ],
+          },
+
+          {
+            title: 'Flow & Features',
+            list: [
+              'Home: Discover the creator and professional role',
+              'Profile: Learn about the creator and software skills',
+              'Services: Explore available creative services',
+              'Projects: Watch featured video previews',
+              'Contact: Connect through email, WhatsApp, or social media',
+              'Fixed floating navigation with an active navigation indicator',
+              'Smooth anchor scrolling and responsive section layouts',
+              'Direct contact links',
+            ],
+          },
+        ],
+
+        ui: [
+          {
+            title: 'High-fidelity Screens',
+            images: [
+              '/images/sadik-portfolio/sadikvh-home-page.png',
+              '/images/sadik-portfolio/sadikvh-about.png',
+              '/images/sadik-portfolio/sadikvh-services.png',
+              '/images/sadik-portfolio/sadikvh-projects.png',
+              '/images/sadik-portfolio/sadikvh-footer.png',
+            ],
+          },
+          {
+            title: 'Visual Direction',
+            text: 'The interface follows a cinematic visual direction inspired by video editing environments. A dark background, bold condensed headings, crimson highlights, and subtle motion effects create a consistent visual identity.',
+          },
+          {
+            title: 'Color Palette',
+            colors: [
+              { name: 'Ink Background', hex: '#02050A' },
+              { name: 'Navy', hex: '#06314D' },
+              { name: 'Steel', hex: '#C9CED6' },
+              { name: 'Crimson Accent', hex: '#A50F22' },
+              { name: 'Hero Accent', hex: '#AF1819' },
+              { name: 'White', hex: '#FFFFFF' },
+            ],
+          },
+          {
+            title: 'Typography, Style & Components',
+            list: [
+              'Bebas Neue and Montserrat typography',
+              'Cinematic dark theme with oversized typography',
+              'Glassmorphism navigation, rounded service cards, and video preview layouts',
+              'Subtle gradients and lighting effects',
+              'Hero, profile and skills, animated skills marquee, service cards, bento-style video gallery, floating navigation, contact section, and responsive footer',
+            ],
+          },
+          {
+            title: 'Typography System',
+            fonts: [
+              { name: 'Bebas Neue', usage: 'Display headings · Section titles · Large typography' },
+              { name: 'Montserrat', usage: 'Body text · Descriptions · Navigation · Buttons' },
+            ],
+          },
+        ],
+
+        prototype: [
+          {
+            title: 'Prototype & Interactions',
+            text: 'A separate Figma prototype was not documented. The implemented website includes interactive navigation, animated hero typography, smooth scrolling, floating background elements, and looping video previews.',
+          },
+          {
+            title: 'Interactions',
+            list: [
+              'Animated hero text reveal',
+              'Smooth scrolling with Lenis',
+              'Active navigation indicator',
+              'Navigation hide and reveal on scroll',
+              'Animated skills marquee',
+              'Hover effects on service cards',
+              'Looping video previews',
+              'Reduced-motion support',
+            ],
+          },
+        ],
+
+        development: [
+          {
+            title: 'Frontend Development',
+            text: 'Developed using Astro with TypeScript and Tailwind CSS 4. The website is structured into reusable Astro components, separating the layout, navigation, hero, profile, services, project gallery, and contact sections.',
+          },
+          {
+            title: 'Implementation',
+            list: [
+              'Component-based Astro architecture',
+              'Reusable layout and section components',
+              'Responsive layouts using Tailwind CSS',
+              'Custom CSS animations and Lenis smooth scrolling',
+              'Video-based project gallery',
+              'SEO metadata, structured data, and sitemap integration',
+              'Reduced-motion accessibility support',
+            ],
+          },
+          {
+            title: 'Potential Improvements',
+            list: [
+              'Add project-specific video descriptions and case studies',
+              'Improve keyboard accessibility across all interactions',
+              'Add optimized video posters and loading fallbacks',
+              'Add documented performance and usability testing',
+            ],
+          },
+        ],
+
+        deployment: [
+          {
+            title: 'Deployment & Optimization',
+            text: 'The project configuration identifies https://sadikvh.vercel.app as the canonical website URL. The Astro configuration includes sitemap integration and the layout includes SEO and social-sharing metadata.',
+          },
+          {
+            title: 'Optimizations',
+            list: [
+              'SEO metadata',
+              'Open Graph and Twitter metadata',
+              'Structured data',
+              'Responsive image handling',
+              'Lazy-loaded profile images',
+              'Video preload set to none',
+              'Reduced-motion support',
+            ],
+          },
+        ],
+
+        conclusion: [
+          {
+            title: 'Project Outcome',
+            text: 'The project delivers a cinematic portfolio experience focused on presenting video editing and videography work. It combines a distinctive visual identity, animated interactions, video previews, service information, and direct contact options in a single-page website.',
+          },
+          {
+            title: 'Key Learnings',
+            list: [
+              'Astro component architecture',
+              'Responsive frontend development',
+              'Advanced CSS animation techniques',
+              'Smooth scrolling and interaction design',
+              'Video gallery implementation',
+              'SEO and metadata integration',
+            ],
+          },
+        ],
+      },
+    },
+  },
   {
     slug: 'score90x',
     name: 'Score90X',
@@ -554,7 +815,7 @@ export const projects: Project[] = [
           items: ['VS Code', 'Git', 'GitHub', 'Vercel'],
         },
       ],
-  sections: {
+      sections: {
         overview: [
           {
             title: 'Introduction & Objectives',
@@ -723,7 +984,7 @@ export const projects: Project[] = [
     ],
     description:
       'A modern travel and tourism website offering visa assistance, flight bookings, holiday packages and personalized travel services.',
-    categories: ['UI/UX', 'Web' , "Freelance"],
+    categories: ['UI/UX', 'Web', 'Freelance'],
     color: '#0ea5e9',
     year: '2025',
     technologies: ['Next.js', 'React', 'Tailwind CSS', 'JavaScript'],
@@ -906,7 +1167,7 @@ export const projects: Project[] = [
     image: '/images/tools-image/trendzio.webp',
     description:
       'E-commerce platform with product browsing, shopping cart functionality and a modern shopping experience.',
-    categories: ['Freelance' , 'UI/UX' , 'Web'],
+    categories: ['Freelance', 'UI/UX', 'Web'],
     color: '#22c55e',
     year: '2025',
     technologies: ['React', 'Node.js', 'Express.js', 'MongoDB'],
@@ -1615,4 +1876,4 @@ export const nav = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export const hasCaseStudy = (p: Project) => p.categories.includes('UI/UX');
+export const hasCaseStudy = (p: Project) => p.categories.includes('UI/UX') || !!p.caseStudy;
