@@ -31,17 +31,17 @@ export default function Resume() {
     <section
       id="resume"
       aria-labelledby="resume-heading"
-      className="border-b grid-bg border-border px-6 py-15 sm:px-10 lg:px-16"
+      className="border-b grid-bg border-border  sm:px-10 lg:px-16"
     >
-      <header className="mb-12">
+      <header className="md:mb-12 px-6 pt-15">
         <p className="font-mono-tech text-sm text-accent">02 · Background</p>
         <h2 id="resume-heading" className="mt-2 font-display text-4xl font-bold sm:text-3xl">
           My <span className="text-accent">Resume</span>
         </h2>
       </header>
 
-      <div className="grid gap-14 lg:grid-cols-2">
-        <div className="space-y-14">
+      <div className="grid  gap-14 lg:grid-cols-2">
+        <div className="space-y-14 px-6 pt-15 pb-5">
           <div>
             <h3 className="mb-6 flex items-center gap-2 font-display text-xl font-semibold">
               <GraduationCap className="text-accent" size={20} /> Education
@@ -76,7 +76,7 @@ export default function Resume() {
           </div>
         </div>
 
-        <div className="space-y-6 rounded-2xl h-fit border border-border bg-surface p-6">
+        <div className="space-y-6 rounded-2xl h-fit border border-border bg-surface md:p-6 p-3">
           <h3 className="font-display text-xl font-semibold">My Skills</h3>
 
           <SkillGroup title="UI/UX Design" items={skills.uiux} />

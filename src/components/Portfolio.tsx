@@ -24,9 +24,9 @@ export default function Portfolio() {
     <section
       id="portfolio"
       aria-labelledby="portfolio-heading"
-      className="border-b border-border px-6 py-15 sm:px-10 lg:px-16"
+      className="border-b border-border  sm:px-10 lg:px-16"
     >
-      <header className="mb-10 flex flex-wrap items-end justify-between gap-6">
+      <header className=" px-6 py-15 pb-5 flex flex-wrap items-end justify-between gap-6">
         <div>
           <p className="font-mono-tech text-sm text-accent">03 · Selected Work</p>
           <h2 id="portfolio-heading" className="mt-2 font-display text-4xl font-bold sm:text-3xl">
@@ -55,7 +55,7 @@ export default function Portfolio() {
         </div>
       </header>
 
-      <div className="grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid items-stretch gap-2 grid-cols-2 lg:grid-cols-3 p-1">
         {visible.map(project => {
           const caseStudy = hasCaseStudy(project);
           const hasLive = !!project.link;
@@ -100,7 +100,7 @@ export default function Portfolio() {
                 </p>
 
                 {/* mt-auto pushes the links to the bottom of every card */}
-                <div className="mt-auto flex flex-wrap items-center justify-between gap-x-1 gap-y-2 border-t border-border pt-4 text-[12px] font-medium">
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-x-1 gap-y-1 border-t border-border pt-2 text-[12px] font-medium">
                   {caseStudy ? (
                     <Link
                       href={`/work/${project.slug}`}
@@ -112,7 +112,7 @@ export default function Portfolio() {
                     <span />
                   )}
 
-                  <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-1 md:gap-4">
                     {hasLive && (
                       <a
                         href={project.link}

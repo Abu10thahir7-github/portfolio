@@ -127,7 +127,7 @@ function Block({ block, name, full }: { block: CaseBlock; name: string; full: bo
       ) : null}
 
       {block.images?.length ? (
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <div className="mt-4 grid gap-4 grid-cols-2">
           {block.images.map((src, i) => {
             // with an odd count, the last image spans both columns so no gap is left
             const last = block.images!.length % 2 === 1 && i === block.images!.length - 1;
@@ -174,7 +174,7 @@ function Block({ block, name, full }: { block: CaseBlock; name: string; full: bo
         <ul
           aria-label="Color palette"
           style={{ '--cols': block.colors.length } as React.CSSProperties}
-          className="mt-4 grid grid-cols-2 overflow-hidden rounded-xl border border-border sm:grid-cols-3 xl:[grid-template-columns:repeat(var(--cols),minmax(0,1fr))]"
+          className="mt-4 grid grid-cols-3 overflow-hidden rounded-xl border border-border sm:grid-cols-3 xl:[grid-template-columns:repeat(var(--cols),minmax(0,1fr))]"
         >
           {block.colors.map(c => (
             <li
@@ -201,27 +201,27 @@ export default async function CaseStudyPage({ params }: Props) {
   const has = (key: CaseSectionKey) => !!cs?.sections?.[key]?.length;
   const visible = SECTIONS.filter(s => has(s.key));
 
-const renderSection = (key: CaseSectionKey) => {
-  const s = SECTIONS.find(x => x.key === key)!;
-  if (!has(key)) return null;
+  const renderSection = (key: CaseSectionKey) => {
+    const s = SECTIONS.find(x => x.key === key)!;
+    if (!has(key)) return null;
 
-  const blocks = cs!.sections[key]!;
-  const flags = fullWidthFlags(blocks);
+    const blocks = cs!.sections[key]!;
+    const flags = fullWidthFlags(blocks);
 
-  return (
-    <section key={key} id={key} className="mt-12 scroll-mt-24">
-      <p className="font-mono-tech text-sm text-accent">
-        {s.num} · {s.label}
-      </p>
-      <h3 className="mt-2 font-display text-2xl font-bold sm:text-3xl">{s.title}</h3>
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        {blocks.map((block, i) => (
-          <Block key={block.title} block={block} name={project.name} full={flags[i]} />
-        ))}
-      </div>
-    </section>
-  );
-};
+    return (
+      <section key={key} id={key} className="mt-12 scroll-mt-24">
+        <p className="font-mono-tech text-sm text-accent">
+          {s.num} · {s.label}
+        </p>
+        <h3 className="mt-2 font-display text-2xl font-bold sm:text-3xl">{s.title}</h3>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          {blocks.map((block, i) => (
+            <Block key={block.title} block={block} name={project.name} full={flags[i]} />
+          ))}
+        </div>
+      </section>
+    );
+  };
 
   const links = [
     {
@@ -288,7 +288,7 @@ const renderSection = (key: CaseSectionKey) => {
             alt={project.name}
           />
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 grid-cols-2 lg:grid-cols-4">
             {links.map(({ href, icon, title, sub }) => (
               <a
                 key={title}

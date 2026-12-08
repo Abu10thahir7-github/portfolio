@@ -190,9 +190,9 @@ export const skills = {
 
 export type Category = 'UI/UX' | 'Web' | 'Freelance' | 'Learning';
 export type FontSample = {
-  name: string;      // any Google Font name, exactly as spelled on fonts.google.com
+  name: string; // any Google Font name, exactly as spelled on fonts.google.com
   usage: string;
-  weight?: number;   // optional, only if the font has that weight
+  weight?: number; // optional, only if the font has that weight
 };
 export type CaseBlock = {
   title: string;
@@ -245,7 +245,7 @@ export const projects: Project[] = [
     image: '/images/sadik-portfolio/sadik-portfolio-thum.png',
     gallery: [
       '/images/sadik-portfolio/sadik-portfolio-thum.png',
-      '/images/sadik-portfolio/sadik-wareframe.png',
+      '/images/sadik-portfolio/sadikvh-home-page.png',
       '/images/sadik-portfolio/responsive.png',
     ],
     description:
@@ -272,7 +272,7 @@ export const projects: Project[] = [
 
     caseStudy: {
       role: 'Frontend Developer',
-      duration: 'Not specified',
+      duration: '1 Week',
       tools: ['VS Code', 'Figma - not documented', 'Git', 'GitHub', 'Astro', 'TypeScript'],
 
       stack: [
@@ -342,8 +342,8 @@ export const projects: Project[] = [
           {
             title: 'User Flow & Wireframes',
             images: [
-              '/images/soccer90x/Score90X-User-Flow-Diagram.png',
-              '/images/soccer90x/Score90X-Wireframes.png',
+              '/images/sadik-portfolio/user-flow.png',
+              '/images/sadik-portfolio/sadik-wareframe.png',
             ],
           },
 
@@ -493,6 +493,442 @@ export const projects: Project[] = [
         ],
       },
     },
+  },
+  {
+    slug: 'talk-tower',
+    name: 'Talk-Tower',
+    image: '/images/talk-tower/talk-tower-cover.png',
+    gallery: [
+      '/images/talk-tower/talk-tower-cover.png',
+    ],
+    description:
+      'Talk Tower is a language learning institute website designed to help students discover language courses and educational opportunities. It showcases training programs, course benefits, student reviews, and information about the institute, providing visitors with an easy way to explore courses and connect with the academy.   The website focuses on making language learning opportunities accessible through a clear, informative, and user-friendly digital experience.',
+    categories: ['Freelance', 'Web'],
+    color: '#bc0000',
+    year: '2025',
+    technologies: ['React', 'JavaScript', 'Vite', 'Tailwind CSS', 'React Router', 'Font Awesome'],
+    featured: true,
+    link: 'https://talk-tower.vercel.app',
+    repo: 'https://github.com/Abu10thahir7-github/Talk-Tower',
+
+    caseStudy: {
+      role: 'Frontend Developer',
+      duration: '1 Week',
+      tools: ['VS Code', 'React', 'Vite', 'Tailwind CSS', 'GitHub'],
+
+      stack: [
+        {
+          group: 'Frontend',
+          items: ['React 18', 'JavaScript', 'Vite 5', 'React Router DOM'],
+        },
+        {
+          group: 'UI Development',
+          items: [
+            'Tailwind CSS',
+            'Responsive Layouts',
+            'Reusable Components',
+            'Font Awesome',
+            'Heroicons',
+          ],
+        },
+        {
+          group: 'Tools',
+          items: ['VS Code', 'Git', 'GitHub', 'Vercel'],
+        },
+      ],
+      sections: {
+        overview: [
+          {
+            title: 'Project Overview',
+            text: 'Project Overview Talk Tower is a language learning institute website developed to introduce the academy, showcase its educational programs and help students explore available courses. The website brings important information together through dedicated pages and organized content sections, creating a straightforward experience for visitors.',
+          },
+          {
+            title: 'Project Highlights',
+            list:[
+              "Course Discovery: Dedicated course sections and an All Courses page for exploring learning programs.",
+              "Institute Information: Dedicated About page introducing the academy.",
+              "Benefits & Reviews: Sections presenting course benefits and student feedback.",
+              "Gallery: A visual section showcasing the institute.",
+              "Multi-page Navigation: Separate Home, All Courses, About and Contact routes.",
+              "Contact Access: Dedicated contact page and contact section for visitors.",
+              "Reusable Components: React-based components for organizing website sections.",
+              "Responsive Interface: Tailwind CSS layouts designed to adapt to different screen sizes."
+            ]
+          },
+        ],
+
+        research: [
+          {
+            title: 'Website Requirements',
+            text: 'The website needed to communicate the available language courses clearly and provide visitors with easy access to institute information and contact options.',
+          },
+          {
+            title: 'Information Architecture',
+            list: [
+              'Home page and course introduction',
+              'Course listings',
+              'Institute information',
+              'Benefits and reviews',
+              'Gallery',
+              'Contact page',
+            ],
+          },
+          {
+            title: 'User Needs',
+            list: [
+              'Discover available language courses',
+              'Understand course offerings',
+              'Navigate between website pages',
+              'Find institute contact information',
+            ],
+          },
+        ],
+
+        ux: [
+          {
+            title: 'Website Structure',
+            text: 'Organizing the website into dedicated sections and pages so visitors can explore courses, institute information and contact details.',
+          },
+          {
+            title: 'Navigation Planning',
+            text: 'Using React Router to organize the main website routes, including Home, All Courses, About and Contact.',
+          },
+          {
+            title: 'Content Organization',
+            text: 'Presenting course details, benefits and reviews in separate sections to make the website content easier to explore.',
+          },
+        ],
+
+        ui: [
+          {
+            title: 'Visual Interface',
+            text: 'A clean educational website interface using a red, yellow and neutral color palette to create visual distinction and highlight important content.',
+          },
+          {
+            title: 'Typography & Layout',
+            text: 'Using clear headings, structured content sections and card-based layouts to organize course information.',
+          },
+          {
+            title: 'Website Screens',
+            images: [
+              '/images/talk-tower/home-page.webp',
+              '/images/talk-tower/courses-page.webp',
+              '/images/talk-tower/about-page.webp',
+              '/images/talk-tower/all-courses-page.webp',
+            ],
+          },
+          {
+            title: 'Color Palette',
+            colors: [
+              { name: 'Primary Red', hex: '#BC0000' },
+              { name: 'Yellow', hex: '#FFCC00' },
+              { name: 'Light Yellow', hex: '#FFDB4D' },
+              { name: 'Soft Cream', hex: '#FFF5CC' },
+              { name: 'Deep Navy', hex: '#262543' },
+              { name: 'Black', hex: '#000000' },
+            ],
+          },
+          {
+            title: 'Typography, Style & Components',
+            list: [
+              'Typography — Poppins, a clean sans-serif typeface used throughout the website.',
+              'Font Weight — Light (300), with bold and semibold styles used for headings and important content.',
+              'Heading Style — Large, bold headings with uppercase styling in selected sections.',
+              'Primary Color — Red (#BC0000) for brand accents, headings and important buttons.',
+              'Accent Colors — Yellow (#FFCC00) and light yellow for highlights and visual emphasis.',
+              'Background Style — White and light gray surfaces, with deep navy (#262543) and dark sections for contrast.',
+              'Text Style — Dark headings and gray supporting text for clear content hierarchy.',
+              'Buttons — Rounded button designs with solid backgrounds, borders and hover transitions.',
+              'Cards — Rounded cards with subtle shadows, borders and hover effects.',
+              'UI Components — Navigation bar, course cards, benefit sections, review cards, gallery, contact form and footer.',
+              'Visual Effects — Gradient headings, hover transitions, rounded corners and subtle shadows.',
+              'Layout Style — Structured content sections, flexible layouts and responsive spacing using Tailwind CSS.',
+            ],
+          },
+          {
+            title: 'Typography System',
+            fonts: [
+              {
+                name: 'Poppins',
+                usage:
+                  'Display headings · Section titles · Body text · Descriptions · Navigation · Buttons',
+              },
+            ],
+          },
+        ],
+
+        prototype: [
+          {
+            title: 'Page Navigation',
+            text: 'Implementing navigation between the home page, all courses, about and contact pages using React Router.',
+          },
+          {
+            title: 'Interactive Elements',
+            text: 'Adding buttons, course cards and navigation elements to support visitor interaction.',
+          },
+        ],
+
+        development: [
+          {
+            title: 'Frontend Development',
+            list: [
+              'React component-based development',
+              'JavaScript',
+              'Vite development environment',
+              'Tailwind CSS styling',
+              'React Router navigation',
+            ],
+          },
+          {
+            title: 'Component Structure',
+            text: 'Organizing the interface into reusable sections such as navigation, course listings, benefits, reviews and footer components.',
+          },
+          {
+            title: 'Responsive Implementation',
+            text: 'Using responsive Tailwind CSS utility classes to adapt page layouts across different screen sizes.',
+          },
+        ],
+
+        deployment: [
+          {
+            title: 'Website Deployment',
+            text: 'The project has a live website hosted on Vercel.',
+          },
+          {
+            title: 'Project Links',
+            list: [
+              'Live website: https://talk-tower.vercel.app',
+              'Source code: https://github.com/Abu10thahir7-github/Talk-Tower',
+            ],
+          },
+        ],
+
+        conclusion: [
+          {
+            title: 'Key Learnings',
+            list: [
+              'Building React-based website interfaces',
+              'Organizing multi-page website layouts',
+              'Implementing client-side routing',
+              'Creating reusable UI components',
+              'Working with responsive Tailwind CSS layouts',
+            ],
+          },
+          {
+            title: 'Future Improvements',
+            list: [
+              'Improve course discovery and filtering',
+              'Add detailed course pages',
+              'Improve accessibility',
+              'Enhance contact and registration workflows',
+            ],
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'flyocean',
+    name: 'Flyocean',
+    image: '/images/tools-image/flyocean.webp',
+    gallery: [
+      '/images/flyocean/flyocean-cover.webp',
+      '/images/flyocean/home-page.webp',
+      '/images/flyocean/about-page.webp',
+      '/images/flyocean/services-page.webp',
+      '/images/flyocean/packages-page.webp',
+      '/images/flyocean/contact-page.webp',
+    ],
+    description:
+      'A modern travel and tourism website offering visa assistance, flight bookings, holiday packages and personalized travel services.',
+    categories: ['UI/UX', 'Web', 'Freelance'],
+    color: '#0ea5e9',
+    year: '2025',
+    technologies: ['Next.js', 'React', 'Tailwind CSS', 'JavaScript'],
+    featured: true,
+    link: 'https://flyocean.vercel.app',
+    repo: 'https://github.com/Abu10thahir7-github/Flyocean',
+
+    caseStudy: {
+      role: 'Frontend Developer & UI Designer',
+      duration: 'Project duration to confirm',
+      tools: ['VS Code', 'Next.js', 'Tailwind CSS', 'GitHub'],
+      stack: [
+        {
+          group: 'Frontend',
+          items: ['Next.js 15', 'React 19', 'JavaScript', 'Tailwind CSS 4'],
+        },
+        {
+          group: 'UI Development',
+          items: ['Responsive Design', 'Reusable Components', 'Lucide React', 'Headless UI'],
+        },
+        {
+          group: 'Tools & Deployment',
+          items: ['Git', 'GitHub', 'VS Code', 'Vercel'],
+        },
+      ],
+
+      sections: {
+        overview: [
+          {
+            title: 'Introduction & Objectives',
+            text: 'Flyocean is a travel and tourism website designed to introduce travel services and help customers explore visa assistance, flight bookings, hotel reservations and holiday packages through one digital platform.',
+          },
+          {
+            title: 'My Role',
+            list: [
+              'Frontend interface development',
+              'UI implementation',
+              'Responsive web design',
+              'Reusable component development',
+            ],
+          },
+          {
+            title: 'Project Scope',
+            text: 'A responsive travel agency website covering company information, travel services, holiday packages, FAQs and customer contact.',
+          },
+        ],
+
+        research: [
+          {
+            title: 'Business Requirements',
+            text: 'The website needed to present multiple travel services clearly and help customers find relevant information and contact the agency.',
+          },
+          {
+            title: 'Information Architecture',
+            list: [
+              'Home and company introduction',
+              'Visa and travel services',
+              'Holiday packages',
+              'Travel information and FAQs',
+              'Contact and inquiry options',
+            ],
+          },
+          {
+            title: 'User Needs',
+            list: [
+              'Quick access to travel services',
+              'Clear visa and package information',
+              'Easy access to contact details',
+              'Simple navigation across devices',
+            ],
+          },
+        ],
+
+        ux: [
+          {
+            title: 'Website Structure',
+            text: 'Organizing travel services and company information into clear sections for easier navigation.',
+          },
+          {
+            title: 'Responsive Layout Planning',
+            text: 'Planning flexible layouts to maintain usability across desktop, tablet and mobile screens.',
+          },
+          {
+            title: 'Component Planning',
+            text: 'Structuring reusable interface components for consistent layouts and maintainable development.',
+          },
+        ],
+
+        ui: [
+          {
+            title: 'Visual Design',
+            text: 'A travel-focused visual direction designed to communicate trust, professionalism and a welcoming travel experience.',
+          },
+          {
+            title: 'Typography & Layout',
+            text: 'Consistent typography, content hierarchy and spacing to improve readability and navigation.',
+          },
+          {
+            title: 'Website Screens',
+            images: [
+              '/images/flyocean/home-page.webp',
+              '/images/flyocean/about-page.webp',
+              '/images/flyocean/services-page.webp',
+              '/images/flyocean/packages-page.webp',
+            ],
+          },
+        ],
+
+        prototype: [
+          {
+            title: 'Interactive Website',
+            text: 'Implementing navigation, interactive interface elements and customer inquiry entry points.',
+          },
+          {
+            title: 'Responsive Experience',
+            text: 'Adapting the website layout for different screen sizes and devices.',
+          },
+        ],
+
+        development: [
+          {
+            title: 'Technology Stack',
+            list: ['Next.js 15', 'React 19', 'JavaScript', 'Tailwind CSS 4'],
+          },
+          {
+            title: 'Component Development',
+            text: 'Building reusable React components to maintain consistent UI patterns across website sections.',
+          },
+          {
+            title: 'Responsive Development',
+            text: 'Using responsive layouts and Tailwind CSS utilities to support different screen sizes.',
+          },
+        ],
+
+        deployment: [
+          {
+            title: 'Testing',
+            list: [
+              'Responsive layout checks',
+              'Navigation testing',
+              'Cross-device interface review',
+            ],
+          },
+          {
+            title: 'Deployment',
+            text: 'Deployed using Vercel with a custom domain and website configuration.',
+          },
+        ],
+
+        conclusion: [
+          {
+            title: 'Challenges & Solutions',
+            text: 'Organizing multiple travel services into a clear website structure while maintaining a consistent and responsive interface.',
+          },
+          {
+            title: 'Key Learnings',
+            list: [
+              'Building reusable frontend components',
+              'Creating responsive website layouts',
+              'Organizing complex business information',
+              'Developing service-focused web experiences',
+            ],
+          },
+          {
+            title: 'Future Improvements',
+            list: [
+              'Enhanced booking and inquiry experience',
+              'Improved accessibility',
+              'Advanced travel package filtering',
+            ],
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'trendzio-shop',
+    name: 'Trendzio Shop',
+    featured: true,
+    image: '/images/tools-image/trendzio.webp',
+    description:
+      'E-commerce platform with product browsing, shopping cart functionality and a modern shopping experience.',
+    categories: ['Freelance', 'UI/UX', 'Web'],
+    color: '#22c55e',
+    year: '2025',
+    technologies: ['React', 'Node.js', 'Express.js', 'MongoDB'],
+    link: 'https://trendzio-nu.vercel.app',
   },
   {
     slug: 'score90x',
@@ -768,411 +1204,6 @@ export const projects: Project[] = [
     },
   },
 
-  {
-    slug: 'talk-tower',
-    name: 'Talk-Tower',
-    image: '/images/tools-image/talk-tower.webp',
-    gallery: [
-      '/images/tools-image/talk-tower.webp',
-      '/images/talk-tower/home-page.webp',
-      '/images/talk-tower/courses-page.webp',
-      '/images/talk-tower/about-page.webp',
-      '/images/talk-tower/all-courses-page.webp',
-      '/images/talk-tower/contact-page.webp',
-    ],
-    description:
-      'A language learning and training website showcasing courses such as IELTS, PTE, German and Spoken English, with course information and contact options.',
-    categories: ['Freelance', 'Web'],
-    color: '#bc0000',
-    year: '2025',
-    technologies: ['React', 'JavaScript', 'Vite', 'Tailwind CSS', 'React Router', 'Font Awesome'],
-    featured: true,
-    link: 'https://talk-tower.vercel.app',
-    repo: 'https://github.com/Abu10thahir7-github/Talk-Tower',
-
-    caseStudy: {
-      role: 'Frontend Developer',
-      duration: 'Project duration to confirm',
-      tools: ['VS Code', 'React', 'Vite', 'Tailwind CSS', 'GitHub'],
-
-      stack: [
-        {
-          group: 'Frontend',
-          items: ['React 18', 'JavaScript', 'Vite 5', 'React Router DOM'],
-        },
-        {
-          group: 'UI Development',
-          items: [
-            'Tailwind CSS',
-            'Responsive Layouts',
-            'Reusable Components',
-            'Font Awesome',
-            'Heroicons',
-          ],
-        },
-        {
-          group: 'Tools',
-          items: ['VS Code', 'Git', 'GitHub', 'Vercel'],
-        },
-      ],
-      sections: {
-        overview: [
-          {
-            title: 'Introduction & Objectives',
-            text: 'Talk-Tower is a language training website created to present educational courses and help visitors explore available learning programs, understand the institute and find ways to get in touch.',
-          },
-          {
-            title: 'Project Scope',
-            text: 'The website includes course information, institute details, benefits, student reviews, a gallery and contact pages.',
-          },
-          {
-            title: 'My Role',
-            list: [
-              'Frontend development',
-              'React component implementation',
-              'Website layout development',
-              'Responsive interface implementation',
-              'Page navigation and routing',
-            ],
-          },
-        ],
-
-        research: [
-          {
-            title: 'Website Requirements',
-            text: 'The website needed to communicate the available language courses clearly and provide visitors with easy access to institute information and contact options.',
-          },
-          {
-            title: 'Information Architecture',
-            list: [
-              'Home page and course introduction',
-              'Course listings',
-              'Institute information',
-              'Benefits and reviews',
-              'Gallery',
-              'Contact page',
-            ],
-          },
-          {
-            title: 'User Needs',
-            list: [
-              'Discover available language courses',
-              'Understand course offerings',
-              'Navigate between website pages',
-              'Find institute contact information',
-            ],
-          },
-        ],
-
-        ux: [
-          {
-            title: 'Website Structure',
-            text: 'Organizing the website into dedicated sections and pages so visitors can explore courses, institute information and contact details.',
-          },
-          {
-            title: 'Navigation Planning',
-            text: 'Using React Router to organize the main website routes, including Home, All Courses, About and Contact.',
-          },
-          {
-            title: 'Content Organization',
-            text: 'Presenting course details, benefits and reviews in separate sections to make the website content easier to explore.',
-          },
-        ],
-
-        ui: [
-          {
-            title: 'Visual Interface',
-            text: 'A clean educational website interface using a red, yellow and neutral color palette to create visual distinction and highlight important content.',
-          },
-          {
-            title: 'Typography & Layout',
-            text: 'Using clear headings, structured content sections and card-based layouts to organize course information.',
-          },
-          {
-            title: 'Website Screens',
-            images: [
-              '/images/talk-tower/home-page.webp',
-              '/images/talk-tower/courses-page.webp',
-              '/images/talk-tower/about-page.webp',
-              '/images/talk-tower/all-courses-page.webp',
-            ],
-          },
-        ],
-
-        prototype: [
-          {
-            title: 'Page Navigation',
-            text: 'Implementing navigation between the home page, all courses, about and contact pages using React Router.',
-          },
-          {
-            title: 'Interactive Elements',
-            text: 'Adding buttons, course cards and navigation elements to support visitor interaction.',
-          },
-        ],
-
-        development: [
-          {
-            title: 'Frontend Development',
-            list: [
-              'React component-based development',
-              'JavaScript',
-              'Vite development environment',
-              'Tailwind CSS styling',
-              'React Router navigation',
-            ],
-          },
-          {
-            title: 'Component Structure',
-            text: 'Organizing the interface into reusable sections such as navigation, course listings, benefits, reviews and footer components.',
-          },
-          {
-            title: 'Responsive Implementation',
-            text: 'Using responsive Tailwind CSS utility classes to adapt page layouts across different screen sizes.',
-          },
-        ],
-
-        deployment: [
-          {
-            title: 'Website Deployment',
-            text: 'The project has a live website hosted on Vercel.',
-          },
-          {
-            title: 'Project Links',
-            list: [
-              'Live website: https://talk-tower.vercel.app',
-              'Source code: https://github.com/Abu10thahir7-github/Talk-Tower',
-            ],
-          },
-        ],
-
-        conclusion: [
-          {
-            title: 'Key Learnings',
-            list: [
-              'Building React-based website interfaces',
-              'Organizing multi-page website layouts',
-              'Implementing client-side routing',
-              'Creating reusable UI components',
-              'Working with responsive Tailwind CSS layouts',
-            ],
-          },
-          {
-            title: 'Future Improvements',
-            list: [
-              'Improve course discovery and filtering',
-              'Add detailed course pages',
-              'Improve accessibility',
-              'Enhance contact and registration workflows',
-            ],
-          },
-        ],
-      },
-    },
-  },
-
-  {
-    slug: 'flyocean',
-    name: 'Flyocean',
-    image: '/images/tools-image/flyocean.webp',
-    gallery: [
-      '/images/flyocean/flyocean-cover.webp',
-      '/images/flyocean/home-page.webp',
-      '/images/flyocean/about-page.webp',
-      '/images/flyocean/services-page.webp',
-      '/images/flyocean/packages-page.webp',
-      '/images/flyocean/contact-page.webp',
-    ],
-    description:
-      'A modern travel and tourism website offering visa assistance, flight bookings, holiday packages and personalized travel services.',
-    categories: ['UI/UX', 'Web', 'Freelance'],
-    color: '#0ea5e9',
-    year: '2025',
-    technologies: ['Next.js', 'React', 'Tailwind CSS', 'JavaScript'],
-    featured: true,
-    link: 'https://flyocean.vercel.app',
-    repo: 'https://github.com/Abu10thahir7-github/Flyocean',
-
-    caseStudy: {
-      role: 'Frontend Developer & UI Designer',
-      duration: 'Project duration to confirm',
-      tools: ['VS Code', 'Next.js', 'Tailwind CSS', 'GitHub'],
-      stack: [
-        {
-          group: 'Frontend',
-          items: ['Next.js 15', 'React 19', 'JavaScript', 'Tailwind CSS 4'],
-        },
-        {
-          group: 'UI Development',
-          items: ['Responsive Design', 'Reusable Components', 'Lucide React', 'Headless UI'],
-        },
-        {
-          group: 'Tools & Deployment',
-          items: ['Git', 'GitHub', 'VS Code', 'Vercel'],
-        },
-      ],
-
-      sections: {
-        overview: [
-          {
-            title: 'Introduction & Objectives',
-            text: 'Flyocean is a travel and tourism website designed to introduce travel services and help customers explore visa assistance, flight bookings, hotel reservations and holiday packages through one digital platform.',
-          },
-          {
-            title: 'My Role',
-            list: [
-              'Frontend interface development',
-              'UI implementation',
-              'Responsive web design',
-              'Reusable component development',
-            ],
-          },
-          {
-            title: 'Project Scope',
-            text: 'A responsive travel agency website covering company information, travel services, holiday packages, FAQs and customer contact.',
-          },
-        ],
-
-        research: [
-          {
-            title: 'Business Requirements',
-            text: 'The website needed to present multiple travel services clearly and help customers find relevant information and contact the agency.',
-          },
-          {
-            title: 'Information Architecture',
-            list: [
-              'Home and company introduction',
-              'Visa and travel services',
-              'Holiday packages',
-              'Travel information and FAQs',
-              'Contact and inquiry options',
-            ],
-          },
-          {
-            title: 'User Needs',
-            list: [
-              'Quick access to travel services',
-              'Clear visa and package information',
-              'Easy access to contact details',
-              'Simple navigation across devices',
-            ],
-          },
-        ],
-
-        ux: [
-          {
-            title: 'Website Structure',
-            text: 'Organizing travel services and company information into clear sections for easier navigation.',
-          },
-          {
-            title: 'Responsive Layout Planning',
-            text: 'Planning flexible layouts to maintain usability across desktop, tablet and mobile screens.',
-          },
-          {
-            title: 'Component Planning',
-            text: 'Structuring reusable interface components for consistent layouts and maintainable development.',
-          },
-        ],
-
-        ui: [
-          {
-            title: 'Visual Design',
-            text: 'A travel-focused visual direction designed to communicate trust, professionalism and a welcoming travel experience.',
-          },
-          {
-            title: 'Typography & Layout',
-            text: 'Consistent typography, content hierarchy and spacing to improve readability and navigation.',
-          },
-          {
-            title: 'Website Screens',
-            images: [
-              '/images/flyocean/home-page.webp',
-              '/images/flyocean/about-page.webp',
-              '/images/flyocean/services-page.webp',
-              '/images/flyocean/packages-page.webp',
-            ],
-          },
-        ],
-
-        prototype: [
-          {
-            title: 'Interactive Website',
-            text: 'Implementing navigation, interactive interface elements and customer inquiry entry points.',
-          },
-          {
-            title: 'Responsive Experience',
-            text: 'Adapting the website layout for different screen sizes and devices.',
-          },
-        ],
-
-        development: [
-          {
-            title: 'Technology Stack',
-            list: ['Next.js 15', 'React 19', 'JavaScript', 'Tailwind CSS 4'],
-          },
-          {
-            title: 'Component Development',
-            text: 'Building reusable React components to maintain consistent UI patterns across website sections.',
-          },
-          {
-            title: 'Responsive Development',
-            text: 'Using responsive layouts and Tailwind CSS utilities to support different screen sizes.',
-          },
-        ],
-
-        deployment: [
-          {
-            title: 'Testing',
-            list: [
-              'Responsive layout checks',
-              'Navigation testing',
-              'Cross-device interface review',
-            ],
-          },
-          {
-            title: 'Deployment',
-            text: 'Deployed using Vercel with a custom domain and website configuration.',
-          },
-        ],
-
-        conclusion: [
-          {
-            title: 'Challenges & Solutions',
-            text: 'Organizing multiple travel services into a clear website structure while maintaining a consistent and responsive interface.',
-          },
-          {
-            title: 'Key Learnings',
-            list: [
-              'Building reusable frontend components',
-              'Creating responsive website layouts',
-              'Organizing complex business information',
-              'Developing service-focused web experiences',
-            ],
-          },
-          {
-            title: 'Future Improvements',
-            list: [
-              'Enhanced booking and inquiry experience',
-              'Improved accessibility',
-              'Advanced travel package filtering',
-            ],
-          },
-        ],
-      },
-    },
-  },
-
-  {
-    slug: 'trendzio-shop',
-    name: 'Trendzio Shop',
-    image: '/images/tools-image/trendzio.webp',
-    description:
-      'E-commerce platform with product browsing, shopping cart functionality and a modern shopping experience.',
-    categories: ['Freelance', 'UI/UX', 'Web'],
-    color: '#22c55e',
-    year: '2025',
-    technologies: ['React', 'Node.js', 'Express.js', 'MongoDB'],
-    link: 'https://trendzio-nu.vercel.app',
-  },
   {
     slug: 'bismi-events',
     name: 'Bismi Events',
