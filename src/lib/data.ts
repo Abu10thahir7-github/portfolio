@@ -500,6 +500,9 @@ export const projects: Project[] = [
     image: '/images/talk-tower/talk-tower-cover.png',
     gallery: [
       '/images/talk-tower/talk-tower-cover.png',
+      '/images/talk-tower/home-page.jpg',
+      '/images/talk-tower/7.png',
+
     ],
     description:
       'Talk Tower is a language learning institute website designed to help students discover language courses and educational opportunities. It showcases training programs, course benefits, student reviews, and information about the institute, providing visitors with an easy way to explore courses and connect with the academy.   The website focuses on making language learning opportunities accessible through a clear, informative, and user-friendly digital experience.',
@@ -510,6 +513,7 @@ export const projects: Project[] = [
     featured: true,
     link: 'https://talk-tower.vercel.app',
     repo: 'https://github.com/Abu10thahir7-github/Talk-Tower',
+    behance: 'https://www.behance.net/gallery/259978989/Language-Learning-Website-UIUX-Frontend',
 
     caseStudy: {
       role: 'Frontend Developer',
@@ -544,16 +548,16 @@ export const projects: Project[] = [
           },
           {
             title: 'Project Highlights',
-            list:[
-              "Course Discovery: Dedicated course sections and an All Courses page for exploring learning programs.",
-              "Institute Information: Dedicated About page introducing the academy.",
-              "Benefits & Reviews: Sections presenting course benefits and student feedback.",
-              "Gallery: A visual section showcasing the institute.",
-              "Multi-page Navigation: Separate Home, All Courses, About and Contact routes.",
-              "Contact Access: Dedicated contact page and contact section for visitors.",
-              "Reusable Components: React-based components for organizing website sections.",
-              "Responsive Interface: Tailwind CSS layouts designed to adapt to different screen sizes."
-            ]
+            list: [
+              'Course Discovery: Dedicated course sections and an All Courses page for exploring learning programs.',
+              'Institute Information: Dedicated About page introducing the academy.',
+              'Benefits & Reviews: Sections presenting course benefits and student feedback.',
+              'Gallery: A visual section showcasing the institute.',
+              'Multi-page Navigation: Separate Home, All Courses, About and Contact routes.',
+              'Contact Access: Dedicated contact page and contact section for visitors.',
+              'Reusable Components: React-based components for organizing website sections.',
+              'Responsive Interface: Tailwind CSS layouts designed to adapt to different screen sizes.',
+            ],
           },
         ],
 
@@ -586,6 +590,10 @@ export const projects: Project[] = [
 
         ux: [
           {
+            title: 'User Flow & Wireframes',
+            images: ['/images/talk-tower/userFlow.png', '/images/talk-tower/wireframes.png'],
+          },
+          {
             title: 'Website Structure',
             text: 'Organizing the website into dedicated sections and pages so visitors can explore courses, institute information and contact details.',
           },
@@ -611,10 +619,11 @@ export const projects: Project[] = [
           {
             title: 'Website Screens',
             images: [
-              '/images/talk-tower/home-page.webp',
-              '/images/talk-tower/courses-page.webp',
-              '/images/talk-tower/about-page.webp',
-              '/images/talk-tower/all-courses-page.webp',
+              '/images/talk-tower/home-page.jpg',
+              '/images/talk-tower/2.jpg',
+              '/images/talk-tower/3.jpg',
+              '/images/talk-tower/4.jpg',
+              '/images/talk-tower/5.jpg',
             ],
           },
           {
