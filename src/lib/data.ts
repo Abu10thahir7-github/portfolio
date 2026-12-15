@@ -189,12 +189,18 @@ export const skills = {
 };
 
 export type Category = 'UI/UX' | 'Web' | 'Freelance' | 'Learning';
+export type FontSample = {
+  name: string; // any Google Font name, exactly as spelled on fonts.google.com
+  usage: string;
+  weight?: number; // optional, only if the font has that weight
+};
 export type CaseBlock = {
   title: string;
   text?: string;
   list?: string[];
-  images?: string[]; // paths in /public
-  colors?: { name: string; hex: string }[]; // for the color palette
+  images?: string[];
+  colors?: { name: string; hex: string }[];
+  fonts?: FontSample[]; // new
 };
 
 export type CaseSectionKey =
@@ -234,293 +240,272 @@ export type Project = {
 };
 export const projects: Project[] = [
   {
-    slug: 'score90x',
-    name: 'Score90X',
-    image: '/images/tools-image/scoreX90.webp',
+    slug: 'sadikvh-portfolio',
+    name: 'Sadik VH Portfolio',
+    image: '/images/sadik-portfolio/sadik-portfolio-thum.png',
     gallery: [
-      '/images/tools-image/scoreX90.webp',
-      '/images/soccer90x/soccer-home-page.png',
-      '/images/soccer90x/2.png',
-      '/images/soccer90x/3.png',
-      '/images/soccer90x/4.png',
-      '/images/soccer90x/5.png',
-      '/images/soccer90x/6.png',
-      '/images/soccer90x/7.png',
+      '/images/sadik-portfolio/sadik-portfolio-thum.png',
+      '/images/sadik-portfolio/sadikvh-home-page.png',
+      '/images/sadik-portfolio/responsive.png',
     ],
     description:
-      'Football platform providing live match scores, fixtures, standings and football-focused information.',
-    categories: ['UI/UX', 'Web'],
-    color: '#0ea5e9',
+      'A cinematic personal portfolio website for Muhammed Sadik VH, showcasing his work as a Video Editor and Videographer. The website highlights video editing projects, creative services, software skills, and contact information through a modern dark interface with immersive animations and video previews.',
+    categories: ['Freelance', 'Web', 'UI/UX'],
+    color: '#af1819',
     year: '2026',
-    technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Football API'],
+    technologies: [
+      'Astro',
+      'TypeScript',
+      'Tailwind CSS 4',
+      'HTML5',
+      'CSS3',
+      'JavaScript',
+      'Lenis',
+      'Astro Sitemap',
+    ],
     featured: true,
-    link: 'https://world-cup-score90-x.vercel.app',
-    repo: 'https://github.com/Abu10thahir7-github/WorldCup-Score90X',
-    figma: 'https://www.figma.com/proto/...',
-    behance: 'https://www.behance.net/gallery/...',
+    link: 'https://sadikvh.vercel.app',
+    repo: 'https://github.com/Abu10thahir7-github/sadikvh-porfolio',
+    figma: '',
+    behance:
+      'https://www.behance.net/gallery/259423215/Creative-Video-Editor-Videographer-Portfolio-Website/modules/1519438085',
+
     caseStudy: {
-      role: 'UI/UX Designer & Frontend Developer',
-      duration: '4 weeks',
-      tools: ['Figma', 'Next.js', 'TypeScript', 'Tailwind CSS'],
+      role: 'Frontend Developer',
+      duration: '1 Week',
+      tools: ['VS Code', 'Figma - not documented', 'Git', 'GitHub', 'Astro', 'TypeScript'],
+
       stack: [
-        { group: 'Frontend', items: ['Next.js', 'TypeScript', 'Tailwind CSS'] },
-        { group: 'Data & APIs', items: ['Football API', 'REST'] },
-        { group: 'Design', items: ['Figma'] },
-        { group: 'Tools & Deployment', items: ['Git', 'GitHub', 'VS Code', 'Vercel'] },
+        {
+          group: 'Frontend',
+          items: ['Astro', 'TypeScript', 'HTML5', 'CSS3', 'Tailwind CSS 4'],
+        },
+        {
+          group: 'Animation & Interaction',
+          items: [
+            'CSS Animations',
+            'Lenis Smooth Scrolling',
+            'Scroll-based Effects',
+            'Responsive Navigation',
+          ],
+        },
+        {
+          group: 'SEO & Optimization',
+          items: [
+            'Astro Sitemap',
+            'Open Graph Metadata',
+            'Twitter Cards',
+            'Schema.org Structured Data',
+            'Responsive Images',
+          ],
+        },
+        {
+          group: 'Development Tools',
+          items: ['Git', 'GitHub', 'VS Code', 'npm'],
+        },
       ],
 
       sections: {
         overview: [
           {
-            title: 'Introduction & Objectives',
-            text: 'What the product is and what it should achieve.',
-          },
-          { title: 'My Role', list: ['UX research', 'UI design', 'Frontend development'] },
-          { title: 'Scope', text: 'Web app, mobile-first, live scores and standings.' },
-        ],
-        research: [
-          { title: 'Problem Statement', text: 'Fans have to check several apps for scores.' },
-          {
-            title: 'Competitor Analysis',
-            list: ['What app A does well', 'Where app B falls short'],
+            title: 'Project Overview',
+            text: 'Sadik VH Portfolio is a personal portfolio website created to present the creative work and professional services of Muhammed Sadik VH, a Video Editor and Videographer from Kerala, India. The website provides a cinematic experience where visitors can explore his profile, editing skills, services, video projects, and contact information.',
           },
           {
-            title: 'User Personas & Pain Points',
-            list: ['Casual fan: wants quick scores', 'Hardcore fan: wants stats'],
-          },
-        ],
-        ux: [
-          { title: 'User Flow', images: ['/images/soccer90x/Score90X-User-Flow-Diagram.png'] },
-          {
-            title: 'Low-fidelity Wireframes',
-            images: ['/images/soccer90x/Score90X-Wireframes.png'],
-          },
-        ],
-        ui: [
-          {
-            title: 'Color Palette',
-            colors: [
-              { name: 'Accent', hex: '#22c55e' },
-              { name: 'Background', hex: '#0b1220' },
+            title: 'Highlights',
+            list: [
+              'Personal portfolio for a video editor and videographer',
+              'Cinematic dark-themed visual design',
+              'Video-based project showcase',
+              'Dedicated services and skills sections',
+              'Direct email and WhatsApp contact options',
             ],
           },
-          { title: 'Typography', text: 'Fonts used and why.' },
-          {
-            title: 'High-fidelity Screens',
-            images: ['/images/case/score90x-ui-1.webp', '/images/case/score90x-ui-2.webp'],
-          },
         ],
-        prototype: [
-          {
-            title: 'Interactive Prototype',
-            text: 'Flows and transitions covered in the Figma prototype.',
-          },
-          { title: 'Usability Testing', text: 'Who tested it and what they said.' },
-          { title: 'Design Improvements', list: ['Changed X because of Y'] },
-        ],
-        development: [
-          { title: 'Technology Stack', list: ['Next.js', 'TypeScript', 'Football API'] },
-          { title: 'Architecture & Components', text: 'How the project is structured.' },
-          {
-            title: 'Performance & Accessibility',
-            list: ['Image optimization', 'Keyboard navigation'],
-          },
-        ],
-        deployment: [
-          { title: 'Testing', list: ['Cross-device testing', 'Browser compatibility'] },
-          { title: 'Deployment', text: 'Deployed on Vercel.' },
-        ],
-        conclusion: [
-          { title: 'Challenges & Solutions', text: 'Hardest problem and how you solved it.' },
-          { title: 'Key Learnings', list: ['Lesson 1', 'Lesson 2'] },
-          { title: 'Future Improvements', list: ['Push notifications', 'Dark/light themes'] },
-        ],
-      },
-    },
-  },
-  {
-    slug: 'velonto-food-delivery',
-    name: 'Velonto Food Delivery',
-    image: '/images/tools-image/velonto.webp',
-    description:
-      'Food delivery platform featuring restaurant discovery, food browsing and ordering experiences.',
-    categories: ['UI/UX', 'Web'],
-    color: '#f97316',
-    year: '2024',
-    technologies: ['React', 'Node.js', 'Express.js', 'MongoDB'],
-    featured: true,
-    link: 'https://velonto.vercel.app',
-    figma: 'https://www.figma.com/proto/...',
-    behance: 'https://www.behance.net/gallery/...',
-    repo: 'https://github.com/Abu10thahir7-github/Food-Delivery-App-site',
-    caseStudy: {
-      role: 'UI/UX Designer & Frontend Developer',
-      duration: '4 weeks',
-      tools: ['Figma', 'Next.js', 'TypeScript', 'Tailwind CSS'],
-      sections: {
-        overview: [
-          {
-            title: 'Introduction & Objectives',
-            text: 'What the product is and what it should achieve.',
-          },
-          { title: 'My Role', list: ['UX research', 'UI design', 'Frontend development'] },
-          { title: 'Scope', text: 'Web app, mobile-first, live scores and standings.' },
-        ],
-        research: [
-          { title: 'Problem Statement', text: 'Fans have to check several apps for scores.' },
-          {
-            title: 'Competitor Analysis',
-            list: ['What app A does well', 'Where app B falls short'],
-          },
-          {
-            title: 'User Personas & Pain Points',
-            list: ['Casual fan: wants quick scores', 'Hardcore fan: wants stats'],
-          },
-        ],
-        ux: [
-          { title: 'User Flow', images: ['/images/case/score90x-flow.webp'] },
-          { title: 'Low-fidelity Wireframes', images: ['/images/case/score90x-wire.webp'] },
-        ],
-        ui: [
-          {
-            title: 'Color Palette',
-            colors: [
-              { name: 'Accent', hex: '#22c55e' },
-              { name: 'Background', hex: '#0b1220' },
-            ],
-          },
-          { title: 'Typography', text: 'Fonts used and why.' },
-          {
-            title: 'High-fidelity Screens',
-            images: ['/images/case/score90x-ui-1.webp', '/images/case/score90x-ui-2.webp'],
-          },
-        ],
-        prototype: [
-          {
-            title: 'Interactive Prototype',
-            text: 'Flows and transitions covered in the Figma prototype.',
-          },
-          { title: 'Usability Testing', text: 'Who tested it and what they said.' },
-          { title: 'Design Improvements', list: ['Changed X because of Y'] },
-        ],
-        development: [
-          { title: 'Technology Stack', list: ['Next.js', 'TypeScript', 'Football API'] },
-          { title: 'Architecture & Components', text: 'How the project is structured.' },
-          {
-            title: 'Performance & Accessibility',
-            list: ['Image optimization', 'Keyboard navigation'],
-          },
-        ],
-        deployment: [
-          { title: 'Testing', list: ['Cross-device testing', 'Browser compatibility'] },
-          { title: 'Deployment', text: 'Deployed on Vercel.' },
-        ],
-        conclusion: [
-          { title: 'Challenges & Solutions', text: 'Hardest problem and how you solved it.' },
-          { title: 'Key Learnings', list: ['Lesson 1', 'Lesson 2'] },
-          { title: 'Future Improvements', list: ['Push notifications', 'Dark/light themes'] },
-        ],
-      },
-    },
-  },
-  {
-    slug: 'adidas-gsap-website',
-    name: 'Adidas GSAP Website',
-    image: '/images/tools-image/adidas.webp',
-    description:
-      'Animation-focused concept website featuring smooth interactions and modern motion design.',
-    categories: ['UI/UX', 'Web'],
-    color: '#111827',
-    year: '2025',
-    technologies: ['React', 'GSAP', 'JavaScript', 'CSS'],
-    featured: true,
-    link: 'https://gsap-addidas-web.vercel.app',
-    repo: 'https://github.com/Abu10thahir7-github/gsap-Addidas-Boots-Shop-web',
-    caseStudy: {
-      role: 'UI/UX Designer & Frontend Developer',
-      duration: '4 weeks',
-      tools: ['Figma', 'Next.js', 'TypeScript', 'Tailwind CSS'],
-      sections: {
-        overview: [
-          {
-            title: 'Introduction & Objectives',
-            text: 'What the product is and what it should achieve.',
-          },
-          { title: 'My Role', list: ['UX research', 'UI design', 'Frontend development'] },
-          { title: 'Scope', text: 'Web app, mobile-first, live scores and standings.' },
-        ],
-        research: [
-          { title: 'Problem Statement', text: 'Fans have to check several apps for scores.' },
-          {
-            title: 'Competitor Analysis',
-            list: ['What app A does well', 'Where app B falls short'],
-          },
-          {
-            title: 'User Personas & Pain Points',
-            list: ['Casual fan: wants quick scores', 'Hardcore fan: wants stats'],
-          },
-        ],
-        ux: [
-          { title: 'User Flow', images: ['/images/case/score90x-flow.webp'] },
-          { title: 'Low-fidelity Wireframes', images: ['/images/case/score90x-wire.webp'] },
-        ],
-        ui: [
-          {
-            title: 'Color Palette',
-            colors: [
-              { name: 'Accent', hex: '#22c55e' },
-              { name: 'Background', hex: '#0b1220' },
-            ],
-          },
-          { title: 'Typography', text: 'Fonts used and why.' },
-          {
-            title: 'High-fidelity Screens',
-            images: ['/images/case/score90x-ui-1.webp', '/images/case/score90x-ui-2.webp'],
-          },
-        ],
-        prototype: [
-          {
-            title: 'Interactive Prototype',
-            text: 'Flows and transitions covered in the Figma prototype.',
-          },
-          { title: 'Usability Testing', text: 'Who tested it and what they said.' },
-          { title: 'Design Improvements', list: ['Changed X because of Y'] },
-        ],
-        development: [
-          { title: 'Technology Stack', list: ['Next.js', 'TypeScript', 'Football API'] },
-          { title: 'Architecture & Components', text: 'How the project is structured.' },
-          {
-            title: 'Performance & Accessibility',
-            list: ['Image optimization', 'Keyboard navigation'],
-          },
-        ],
-        deployment: [
-          { title: 'Testing', list: ['Cross-device testing', 'Browser compatibility'] },
-          { title: 'Deployment', text: 'Deployed on Vercel.' },
-        ],
-        conclusion: [
-          { title: 'Challenges & Solutions', text: 'Hardest problem and how you solved it.' },
-          { title: 'Key Learnings', list: ['Lesson 1', 'Lesson 2'] },
-          { title: 'Future Improvements', list: ['Push notifications', 'Dark/light themes'] },
-        ],
-      },
-    },
-  },
 
+        research: [
+          {
+            title: 'UX Research',
+            text: 'A separate UX research process, user interviews, competitor analysis, and usability research documentation were not available in the repository.',
+          },
+          {
+            title: 'Audience & Goals',
+            list: [
+              'Target audience: creators, brands, and potential clients',
+              'Website purpose: showcase creative work and professional services',
+              'Research documentation: Not specified',
+            ],
+          },
+        ],
+
+        ux: [
+          {
+            title: 'User Flow & Wireframes',
+            images: [
+              '/images/sadik-portfolio/user-flow.png',
+              '/images/sadik-portfolio/sadik-wareframe.png',
+            ],
+          },
+
+          {
+            title: 'Flow & Features',
+            list: [
+              'Home: Discover the creator and professional role',
+              'Profile: Learn about the creator and software skills',
+              'Services: Explore available creative services',
+              'Projects: Watch featured video previews',
+              'Contact: Connect through email, WhatsApp, or social media',
+              'Fixed floating navigation with an active navigation indicator',
+              'Smooth anchor scrolling and responsive section layouts',
+              'Direct contact links',
+            ],
+          },
+        ],
+
+        ui: [
+          {
+            title: 'High-fidelity Screens',
+            images: [
+              '/images/sadik-portfolio/sadikvh-home-page.png',
+              '/images/sadik-portfolio/sadikvh-about.png',
+              '/images/sadik-portfolio/sadikvh-services.png',
+              '/images/sadik-portfolio/sadikvh-projects.png',
+              '/images/sadik-portfolio/sadikvh-footer.png',
+            ],
+          },
+          {
+            title: 'Visual Direction',
+            text: 'The interface follows a cinematic visual direction inspired by video editing environments. A dark background, bold condensed headings, crimson highlights, and subtle motion effects create a consistent visual identity.',
+          },
+          {
+            title: 'Color Palette',
+            colors: [
+              { name: 'Ink Background', hex: '#02050A' },
+              { name: 'Navy', hex: '#06314D' },
+              { name: 'Steel', hex: '#C9CED6' },
+              { name: 'Crimson Accent', hex: '#A50F22' },
+              { name: 'Hero Accent', hex: '#AF1819' },
+              { name: 'White', hex: '#FFFFFF' },
+            ],
+          },
+          {
+            title: 'Typography, Style & Components',
+            list: [
+              'Bebas Neue and Montserrat typography',
+              'Cinematic dark theme with oversized typography',
+              'Glassmorphism navigation, rounded service cards, and video preview layouts',
+              'Subtle gradients and lighting effects',
+              'Hero, profile and skills, animated skills marquee, service cards, bento-style video gallery, floating navigation, contact section, and responsive footer',
+            ],
+          },
+          {
+            title: 'Typography System',
+            fonts: [
+              { name: 'Bebas Neue', usage: 'Display headings · Section titles · Large typography' },
+              { name: 'Montserrat', usage: 'Body text · Descriptions · Navigation · Buttons' },
+            ],
+          },
+        ],
+
+        prototype: [
+          {
+            title: 'Prototype & Interactions',
+            text: 'A separate Figma prototype was not documented. The implemented website includes interactive navigation, animated hero typography, smooth scrolling, floating background elements, and looping video previews.',
+          },
+          {
+            title: 'Interactions',
+            list: [
+              'Animated hero text reveal',
+              'Smooth scrolling with Lenis',
+              'Active navigation indicator',
+              'Navigation hide and reveal on scroll',
+              'Animated skills marquee',
+              'Hover effects on service cards',
+              'Looping video previews',
+              'Reduced-motion support',
+            ],
+          },
+        ],
+
+        development: [
+          {
+            title: 'Frontend Development',
+            text: 'Developed using Astro with TypeScript and Tailwind CSS 4. The website is structured into reusable Astro components, separating the layout, navigation, hero, profile, services, project gallery, and contact sections.',
+          },
+          {
+            title: 'Implementation',
+            list: [
+              'Component-based Astro architecture',
+              'Reusable layout and section components',
+              'Responsive layouts using Tailwind CSS',
+              'Custom CSS animations and Lenis smooth scrolling',
+              'Video-based project gallery',
+              'SEO metadata, structured data, and sitemap integration',
+              'Reduced-motion accessibility support',
+            ],
+          },
+          {
+            title: 'Potential Improvements',
+            list: [
+              'Add project-specific video descriptions and case studies',
+              'Improve keyboard accessibility across all interactions',
+              'Add optimized video posters and loading fallbacks',
+              'Add documented performance and usability testing',
+            ],
+          },
+        ],
+
+        deployment: [
+          {
+            title: 'Deployment & Optimization',
+            text: 'The project configuration identifies https://sadikvh.vercel.app as the canonical website URL. The Astro configuration includes sitemap integration and the layout includes SEO and social-sharing metadata.',
+          },
+          {
+            title: 'Optimizations',
+            list: [
+              'SEO metadata',
+              'Open Graph and Twitter metadata',
+              'Structured data',
+              'Responsive image handling',
+              'Lazy-loaded profile images',
+              'Video preload set to none',
+              'Reduced-motion support',
+            ],
+          },
+        ],
+
+        conclusion: [
+          {
+            title: 'Project Outcome',
+            text: 'The project delivers a cinematic portfolio experience focused on presenting video editing and videography work. It combines a distinctive visual identity, animated interactions, video previews, service information, and direct contact options in a single-page website.',
+          },
+          {
+            title: 'Key Learnings',
+            list: [
+              'Astro component architecture',
+              'Responsive frontend development',
+              'Advanced CSS animation techniques',
+              'Smooth scrolling and interaction design',
+              'Video gallery implementation',
+              'SEO and metadata integration',
+            ],
+          },
+        ],
+      },
+    },
+  },
   {
     slug: 'talk-tower',
     name: 'Talk-Tower',
-    image: '/images/tools-image/talk-tower.webp',
+    image: '/images/talk-tower/talk-tower-cover.png',
     gallery: [
-      '/images/tools-image/talk-tower.webp',
-      '/images/talk-tower/home-page.webp',
-      '/images/talk-tower/courses-page.webp',
-      '/images/talk-tower/about-page.webp',
-      '/images/talk-tower/all-courses-page.webp',
-      '/images/talk-tower/contact-page.webp',
+      '/images/talk-tower/talk-tower-cover.png',
+      '/images/talk-tower/home-page.jpg',
+      '/images/talk-tower/7.png',
+
     ],
     description:
-      'A language learning and training website showcasing courses such as IELTS, PTE, German and Spoken English, with course information and contact options.',
+      'Talk Tower is a language learning institute website designed to help students discover language courses and educational opportunities. It showcases training programs, course benefits, student reviews, and information about the institute, providing visitors with an easy way to explore courses and connect with the academy.   The website focuses on making language learning opportunities accessible through a clear, informative, and user-friendly digital experience.',
     categories: ['Freelance', 'Web'],
     color: '#bc0000',
     year: '2025',
@@ -528,10 +513,11 @@ export const projects: Project[] = [
     featured: true,
     link: 'https://talk-tower.vercel.app',
     repo: 'https://github.com/Abu10thahir7-github/Talk-Tower',
+    behance: 'https://www.behance.net/gallery/259978989/Language-Learning-Website-UIUX-Frontend',
 
     caseStudy: {
       role: 'Frontend Developer',
-      duration: 'Project duration to confirm',
+      duration: '1 Week',
       tools: ['VS Code', 'React', 'Vite', 'Tailwind CSS', 'GitHub'],
 
       stack: [
@@ -554,25 +540,23 @@ export const projects: Project[] = [
           items: ['VS Code', 'Git', 'GitHub', 'Vercel'],
         },
       ],
-
       sections: {
         overview: [
           {
-            title: 'Introduction & Objectives',
-            text: 'Talk-Tower is a language training website created to present educational courses and help visitors explore available learning programs, understand the institute and find ways to get in touch.',
+            title: 'Project Overview',
+            text: 'Project Overview Talk Tower is a language learning institute website developed to introduce the academy, showcase its educational programs and help students explore available courses. The website brings important information together through dedicated pages and organized content sections, creating a straightforward experience for visitors.',
           },
           {
-            title: 'Project Scope',
-            text: 'The website includes course information, institute details, benefits, student reviews, a gallery and contact pages.',
-          },
-          {
-            title: 'My Role',
+            title: 'Project Highlights',
             list: [
-              'Frontend development',
-              'React component implementation',
-              'Website layout development',
-              'Responsive interface implementation',
-              'Page navigation and routing',
+              'Course Discovery: Dedicated course sections and an All Courses page for exploring learning programs.',
+              'Institute Information: Dedicated About page introducing the academy.',
+              'Benefits & Reviews: Sections presenting course benefits and student feedback.',
+              'Gallery: A visual section showcasing the institute.',
+              'Multi-page Navigation: Separate Home, All Courses, About and Contact routes.',
+              'Contact Access: Dedicated contact page and contact section for visitors.',
+              'Reusable Components: React-based components for organizing website sections.',
+              'Responsive Interface: Tailwind CSS layouts designed to adapt to different screen sizes.',
             ],
           },
         ],
@@ -606,6 +590,10 @@ export const projects: Project[] = [
 
         ux: [
           {
+            title: 'User Flow & Wireframes',
+            images: ['/images/talk-tower/userFlow.png', '/images/talk-tower/wireframes.png'],
+          },
+          {
             title: 'Website Structure',
             text: 'Organizing the website into dedicated sections and pages so visitors can explore courses, institute information and contact details.',
           },
@@ -631,10 +619,49 @@ export const projects: Project[] = [
           {
             title: 'Website Screens',
             images: [
-              '/images/talk-tower/home-page.webp',
-              '/images/talk-tower/courses-page.webp',
-              '/images/talk-tower/about-page.webp',
-              '/images/talk-tower/all-courses-page.webp',
+              '/images/talk-tower/home-page.jpg',
+              '/images/talk-tower/2.jpg',
+              '/images/talk-tower/3.jpg',
+              '/images/talk-tower/4.jpg',
+              '/images/talk-tower/5.jpg',
+            ],
+          },
+          {
+            title: 'Color Palette',
+            colors: [
+              { name: 'Primary Red', hex: '#BC0000' },
+              { name: 'Yellow', hex: '#FFCC00' },
+              { name: 'Light Yellow', hex: '#FFDB4D' },
+              { name: 'Soft Cream', hex: '#FFF5CC' },
+              { name: 'Deep Navy', hex: '#262543' },
+              { name: 'Black', hex: '#000000' },
+            ],
+          },
+          {
+            title: 'Typography, Style & Components',
+            list: [
+              'Typography — Poppins, a clean sans-serif typeface used throughout the website.',
+              'Font Weight — Light (300), with bold and semibold styles used for headings and important content.',
+              'Heading Style — Large, bold headings with uppercase styling in selected sections.',
+              'Primary Color — Red (#BC0000) for brand accents, headings and important buttons.',
+              'Accent Colors — Yellow (#FFCC00) and light yellow for highlights and visual emphasis.',
+              'Background Style — White and light gray surfaces, with deep navy (#262543) and dark sections for contrast.',
+              'Text Style — Dark headings and gray supporting text for clear content hierarchy.',
+              'Buttons — Rounded button designs with solid backgrounds, borders and hover transitions.',
+              'Cards — Rounded cards with subtle shadows, borders and hover effects.',
+              'UI Components — Navigation bar, course cards, benefit sections, review cards, gallery, contact form and footer.',
+              'Visual Effects — Gradient headings, hover transitions, rounded corners and subtle shadows.',
+              'Layout Style — Structured content sections, flexible layouts and responsive spacing using Tailwind CSS.',
+            ],
+          },
+          {
+            title: 'Typography System',
+            fonts: [
+              {
+                name: 'Poppins',
+                usage:
+                  'Display headings · Section titles · Body text · Descriptions · Navigation · Buttons',
+              },
             ],
           },
         ],
@@ -709,7 +736,6 @@ export const projects: Project[] = [
       },
     },
   },
-
   {
     slug: 'flyocean',
     name: 'Flyocean',
@@ -724,7 +750,7 @@ export const projects: Project[] = [
     ],
     description:
       'A modern travel and tourism website offering visa assistance, flight bookings, holiday packages and personalized travel services.',
-    categories: ['UI/UX', 'Web'],
+    categories: ['UI/UX', 'Web', 'Freelance'],
     color: '#0ea5e9',
     year: '2025',
     technologies: ['Next.js', 'React', 'Tailwind CSS', 'JavaScript'],
@@ -900,26 +926,300 @@ export const projects: Project[] = [
       },
     },
   },
-
   {
     slug: 'trendzio-shop',
     name: 'Trendzio Shop',
+    featured: true,
     image: '/images/tools-image/trendzio.webp',
     description:
       'E-commerce platform with product browsing, shopping cart functionality and a modern shopping experience.',
-    categories: ['Freelance'],
+    categories: ['Freelance', 'UI/UX', 'Web'],
     color: '#22c55e',
     year: '2025',
     technologies: ['React', 'Node.js', 'Express.js', 'MongoDB'],
     link: 'https://trendzio-nu.vercel.app',
   },
   {
+    slug: 'score90x',
+    name: 'Score90X',
+    image: '/images/tools-image/scoreX90.webp',
+    gallery: [
+      '/images/tools-image/scoreX90.webp',
+      '/images/soccer90x/soccer-home-page.png',
+      '/images/soccer90x/2.png',
+      '/images/soccer90x/3.png',
+      '/images/soccer90x/4.png',
+      '/images/soccer90x/5.png',
+      '/images/soccer90x/6.png',
+      '/images/soccer90x/7.png',
+    ],
+    description:
+      'Football platform providing live match scores, fixtures, standings and football-focused information.',
+    categories: ['UI/UX', 'Web', 'Learning'],
+    color: '#0ea5e9',
+    year: '2026',
+    technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Football API'],
+    featured: true,
+    link: 'https://world-cup-score90-x.vercel.app',
+    repo: 'https://github.com/Abu10thahir7-github/WorldCup-Score90X',
+    figma: 'https://www.figma.com/proto/...',
+    behance: 'https://www.behance.net/gallery/...',
+    caseStudy: {
+      role: 'UI/UX Designer & Frontend Developer',
+      duration: '4 weeks',
+      tools: ['Figma', 'Next.js', 'TypeScript', 'Tailwind CSS'],
+      stack: [
+        { group: 'Frontend', items: ['Next.js', 'TypeScript', 'Tailwind CSS'] },
+        { group: 'Data & APIs', items: ['Football API', 'REST'] },
+        { group: 'Design', items: ['Figma'] },
+        { group: 'Tools & Deployment', items: ['Git', 'GitHub', 'VS Code', 'Vercel'] },
+      ],
+
+      sections: {
+        overview: [
+          {
+            title: 'Introduction & Objectives',
+            text: 'What the product is and what it should achieve.',
+          },
+          { title: 'My Role', list: ['UX research', 'UI design', 'Frontend development'] },
+          { title: 'Scope', text: 'Web app, mobile-first, live scores and standings.' },
+        ],
+        research: [
+          { title: 'Problem Statement', text: 'Fans have to check several apps for scores.' },
+          {
+            title: 'Competitor Analysis',
+            list: ['What app A does well', 'Where app B falls short'],
+          },
+          {
+            title: 'User Personas & Pain Points',
+            list: ['Casual fan: wants quick scores', 'Hardcore fan: wants stats'],
+          },
+        ],
+        ux: [
+          { title: 'User Flow', images: ['/images/soccer90x/Score90X-User-Flow-Diagram.png'] },
+          {
+            title: 'Low-fidelity Wireframes',
+            images: ['/images/soccer90x/Score90X-Wireframes.png'],
+          },
+        ],
+        ui: [
+          {
+            title: 'Color Palette',
+            colors: [
+              { name: 'Accent', hex: '#22c55e' },
+              { name: 'Background', hex: '#0b1220' },
+            ],
+          },
+          { title: 'Typography', text: 'Fonts used and why.' },
+          {
+            title: 'High-fidelity Screens',
+            images: ['/images/case/score90x-ui-1.webp', '/images/case/score90x-ui-2.webp'],
+          },
+        ],
+        prototype: [
+          {
+            title: 'Interactive Prototype',
+            text: 'Flows and transitions covered in the Figma prototype.',
+          },
+          { title: 'Usability Testing', text: 'Who tested it and what they said.' },
+          { title: 'Design Improvements', list: ['Changed X because of Y'] },
+        ],
+        development: [
+          { title: 'Technology Stack', list: ['Next.js', 'TypeScript', 'Football API'] },
+          { title: 'Architecture & Components', text: 'How the project is structured.' },
+          {
+            title: 'Performance & Accessibility',
+            list: ['Image optimization', 'Keyboard navigation'],
+          },
+        ],
+        deployment: [
+          { title: 'Testing', list: ['Cross-device testing', 'Browser compatibility'] },
+          { title: 'Deployment', text: 'Deployed on Vercel.' },
+        ],
+        conclusion: [
+          { title: 'Challenges & Solutions', text: 'Hardest problem and how you solved it.' },
+          { title: 'Key Learnings', list: ['Lesson 1', 'Lesson 2'] },
+          { title: 'Future Improvements', list: ['Push notifications', 'Dark/light themes'] },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'velonto-food-delivery',
+    name: 'Velonto Food Delivery',
+    image: '/images/tools-image/velonto.webp',
+    description:
+      'Food delivery platform featuring restaurant discovery, food browsing and ordering experiences.',
+    categories: ['UI/UX', 'Web', 'Learning'],
+    color: '#f97316',
+    year: '2024',
+    technologies: ['React', 'Node.js', 'Express.js', 'MongoDB'],
+    featured: true,
+    link: 'https://velonto.vercel.app',
+    figma: 'https://www.figma.com/proto/...',
+    behance: 'https://www.behance.net/gallery/...',
+    repo: 'https://github.com/Abu10thahir7-github/Food-Delivery-App-site',
+    caseStudy: {
+      role: 'UI/UX Designer & Frontend Developer',
+      duration: '4 weeks',
+      tools: ['Figma', 'Next.js', 'TypeScript', 'Tailwind CSS'],
+      sections: {
+        overview: [
+          {
+            title: 'Introduction & Objectives',
+            text: 'What the product is and what it should achieve.',
+          },
+          { title: 'My Role', list: ['UX research', 'UI design', 'Frontend development'] },
+          { title: 'Scope', text: 'Web app, mobile-first, live scores and standings.' },
+        ],
+        research: [
+          { title: 'Problem Statement', text: 'Fans have to check several apps for scores.' },
+          {
+            title: 'Competitor Analysis',
+            list: ['What app A does well', 'Where app B falls short'],
+          },
+          {
+            title: 'User Personas & Pain Points',
+            list: ['Casual fan: wants quick scores', 'Hardcore fan: wants stats'],
+          },
+        ],
+        ux: [
+          { title: 'User Flow', images: ['/images/case/score90x-flow.webp'] },
+          { title: 'Low-fidelity Wireframes', images: ['/images/case/score90x-wire.webp'] },
+        ],
+        ui: [
+          {
+            title: 'Color Palette',
+            colors: [
+              { name: 'Accent', hex: '#22c55e' },
+              { name: 'Background', hex: '#0b1220' },
+            ],
+          },
+          { title: 'Typography', text: 'Fonts used and why.' },
+          {
+            title: 'High-fidelity Screens',
+            images: ['/images/case/score90x-ui-1.webp', '/images/case/score90x-ui-2.webp'],
+          },
+        ],
+        prototype: [
+          {
+            title: 'Interactive Prototype',
+            text: 'Flows and transitions covered in the Figma prototype.',
+          },
+          { title: 'Usability Testing', text: 'Who tested it and what they said.' },
+          { title: 'Design Improvements', list: ['Changed X because of Y'] },
+        ],
+        development: [
+          { title: 'Technology Stack', list: ['Next.js', 'TypeScript', 'Football API'] },
+          { title: 'Architecture & Components', text: 'How the project is structured.' },
+          {
+            title: 'Performance & Accessibility',
+            list: ['Image optimization', 'Keyboard navigation'],
+          },
+        ],
+        deployment: [
+          { title: 'Testing', list: ['Cross-device testing', 'Browser compatibility'] },
+          { title: 'Deployment', text: 'Deployed on Vercel.' },
+        ],
+        conclusion: [
+          { title: 'Challenges & Solutions', text: 'Hardest problem and how you solved it.' },
+          { title: 'Key Learnings', list: ['Lesson 1', 'Lesson 2'] },
+          { title: 'Future Improvements', list: ['Push notifications', 'Dark/light themes'] },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'adidas-gsap-website',
+    name: 'Adidas GSAP Website',
+    image: '/images/tools-image/adidas.webp',
+    description:
+      'Animation-focused concept website featuring smooth interactions and modern motion design.',
+    categories: ['UI/UX', 'Web', 'Learning'],
+    color: '#111827',
+    year: '2025',
+    technologies: ['React', 'GSAP', 'JavaScript', 'CSS'],
+    featured: true,
+    link: 'https://gsap-addidas-web.vercel.app',
+    repo: 'https://github.com/Abu10thahir7-github/gsap-Addidas-Boots-Shop-web',
+    caseStudy: {
+      role: 'UI/UX Designer & Frontend Developer',
+      duration: '4 weeks',
+      tools: ['Figma', 'Next.js', 'TypeScript', 'Tailwind CSS'],
+      sections: {
+        overview: [
+          {
+            title: 'Introduction & Objectives',
+            text: 'What the product is and what it should achieve.',
+          },
+          { title: 'My Role', list: ['UX research', 'UI design', 'Frontend development'] },
+          { title: 'Scope', text: 'Web app, mobile-first, live scores and standings.' },
+        ],
+        research: [
+          { title: 'Problem Statement', text: 'Fans have to check several apps for scores.' },
+          {
+            title: 'Competitor Analysis',
+            list: ['What app A does well', 'Where app B falls short'],
+          },
+          {
+            title: 'User Personas & Pain Points',
+            list: ['Casual fan: wants quick scores', 'Hardcore fan: wants stats'],
+          },
+        ],
+        ux: [
+          { title: 'User Flow', images: ['/images/case/score90x-flow.webp'] },
+          { title: 'Low-fidelity Wireframes', images: ['/images/case/score90x-wire.webp'] },
+        ],
+        ui: [
+          {
+            title: 'Color Palette',
+            colors: [
+              { name: 'Accent', hex: '#22c55e' },
+              { name: 'Background', hex: '#0b1220' },
+            ],
+          },
+          { title: 'Typography', text: 'Fonts used and why.' },
+          {
+            title: 'High-fidelity Screens',
+            images: ['/images/case/score90x-ui-1.webp', '/images/case/score90x-ui-2.webp'],
+          },
+        ],
+        prototype: [
+          {
+            title: 'Interactive Prototype',
+            text: 'Flows and transitions covered in the Figma prototype.',
+          },
+          { title: 'Usability Testing', text: 'Who tested it and what they said.' },
+          { title: 'Design Improvements', list: ['Changed X because of Y'] },
+        ],
+        development: [
+          { title: 'Technology Stack', list: ['Next.js', 'TypeScript', 'Football API'] },
+          { title: 'Architecture & Components', text: 'How the project is structured.' },
+          {
+            title: 'Performance & Accessibility',
+            list: ['Image optimization', 'Keyboard navigation'],
+          },
+        ],
+        deployment: [
+          { title: 'Testing', list: ['Cross-device testing', 'Browser compatibility'] },
+          { title: 'Deployment', text: 'Deployed on Vercel.' },
+        ],
+        conclusion: [
+          { title: 'Challenges & Solutions', text: 'Hardest problem and how you solved it.' },
+          { title: 'Key Learnings', list: ['Lesson 1', 'Lesson 2'] },
+          { title: 'Future Improvements', list: ['Push notifications', 'Dark/light themes'] },
+        ],
+      },
+    },
+  },
+
+  {
     slug: 'bismi-events',
     name: 'Bismi Events',
     image: '/images/tools-image/bismi-events.webp',
     description:
       'Event management website concept for discovering, planning and booking event services.',
-    categories: ['UI/UX', 'Web'],
+    categories: ['UI/UX', 'Web', 'Freelance'],
     color: '#ef4444',
     year: '2024',
     technologies: ['React', 'Tailwind CSS', 'Figma'],

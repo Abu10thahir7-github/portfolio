@@ -98,7 +98,7 @@ export default function WeProvideServices() {
 
           {/* footer strip, matches the Free Tools "visit site" pattern */}
           <div className="flex flex-col gap-4 border-t border-white/10 px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm text-slate-400">
+            <p className="flex md:flex-row flex-col text-sm text-slate-400">
               <span className="font-semibold text-white">Web Forges</span>
               <span className="mx-2 text-slate-600">&middot;</span>
               {serviceList.length}+ services across web dev, portals &amp; SEO

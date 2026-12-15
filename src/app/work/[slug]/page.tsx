@@ -3,7 +3,15 @@ import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import ImageCarousel from '@/components/ImageCarousel';
-import { ArrowLeft, ArrowRight, PenTool, Layers, ExternalLink } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  CalendarDays,
+  Clock3,
+  ExternalLink,
+  UserRound,
+  Wrench,
+} from 'lucide-react';
 import { hasCaseStudy, projects, type CaseBlock, type CaseSectionKey } from '@/lib/data';
 import Sidebar from '@/components/Sidebar';
 import { FigmaIcon, BehanceIcon } from '@/components/BrandIcons';
@@ -13,7 +21,7 @@ type Props = { params: Promise<{ slug: string }> };
 const SECTIONS: { key: CaseSectionKey; num: string; label: string; title: string }[] = [
   { key: 'overview', num: '01', label: 'Introduction', title: 'Project Overview' },
   { key: 'research', num: '02', label: 'UX Research', title: 'Problem & Research' },
-  { key: 'ux', num: '03', label: 'UX Design', title: 'User Flow & Wireframes' },
+  { key: 'ux', num: '03', label: 'UX Design', title: 'Flow & Features' },
   { key: 'ui', num: '04', label: 'UI Design', title: 'Visual Design & Design System' },
   { key: 'prototype', num: '05', label: 'Prototyping', title: 'Interactive Prototype & Testing' },
   { key: 'development', num: '06', label: 'Development', title: 'Architecture & Implementation' },
@@ -68,12 +76,43 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: project.description,
   };
 }
+const isWide = (b: CaseBlock) => !!(b.images?.length || b.fonts?.length || b.colors?.length);
 
-function Block({ block, name }: { block: CaseBlock; name: string }) {
-  const wide = !!block.images?.length;
+// Returns, per block, whether it should span both columns.
+// Wide blocks always do. A normal block that would be left
+// without a partner (before a wide block, or last) also does.
+const fullWidthFlags = (blocks: CaseBlock[]) => {
+  const flags = blocks.map(isWide);
+  let run = 0; // normal blocks waiting for a partner
+
+  blocks.forEach((b, i) => {
+    if (isWide(b)) {
+      if (run % 2 === 1) flags[i - 1] = true;
+      run = 0;
+    } else {
+      run++;
+    }
+  });
+
+  if (run % 2 === 1) flags[blocks.length - 1] = true;
+  return flags;
+};
+function Block({ block, name, full }: { block: CaseBlock; name: string; full: boolean }) {
+  const wide = !!block.images?.length || !!block.fonts?.length || !!block.colors?.length;
+  const googleFontUrl = (name: string, weight?: number) =>
+    `https://fonts.googleapis.com/css2?family=${name.trim().replace(/\s+/g, '+')}${
+      weight ? `:wght@${weight}` : ''
+    }&display=swap`;
+  const textOn = (hex: string) => {
+    const h = hex.replace('#', '');
+    const r = parseInt(h.slice(0, 2), 16);
+    const g = parseInt(h.slice(2, 4), 16);
+    const b = parseInt(h.slice(4, 6), 16);
+    return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.6 ? '#0b0f14' : '#ffffff';
+  };
   return (
     <div
-      className={`rounded-2xl border border-border bg-surface p-5 ${wide ? 'sm:col-span-2' : ''}`}
+      className={`rounded-2xl border border-border bg-surface p-5 ${full ? 'sm:col-span-2' : ''}`}
     >
       <h3 className="font-semibold">{block.title}</h3>
 
@@ -87,37 +126,67 @@ function Block({ block, name }: { block: CaseBlock; name: string }) {
         </ul>
       ) : null}
 
-      {block.colors?.length ? (
-        <div className="mt-4 flex flex-wrap gap-4">
-          {block.colors.map(c => (
-            <div key={c.hex} className="flex items-center gap-2 text-xs">
+      {block.images?.length ? (
+        <div className="mt-4 grid gap-4 grid-cols-2">
+          {block.images.map((src, i) => {
+            // with an odd count, the last image spans both columns so no gap is left
+            const last = block.images!.length % 2 === 1 && i === block.images!.length - 1;
+
+            return (
+              <div
+                key={src}
+                className={`relative overflow-hidden rounded-xl border border-border bg-surface-2 ${
+                  last ? 'aspect-[16/10] sm:col-span-2 sm:aspect-[21/9]' : 'aspect-[16/10]'
+                }`}
+              >
+                <Image
+                  src={src}
+                  alt={`${name} — ${block.title} ${i + 1}`}
+                  fill
+                  sizes="(min-width: 1024px) 45vw, 100vw"
+                  className="object-contain"
+                />
+              </div>
+            );
+          })}
+        </div>
+      ) : null}
+      {block.fonts?.length ? (
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          {block.fonts.map(f => (
+            <div
+              key={f.name}
+              className="flex flex-col items-center justify-center rounded-xl bg-[#f4f1ee] px-6 py-8 text-center text-black"
+            >
+              <link rel="stylesheet" href={googleFontUrl(f.name, f.weight)} precedence="default" />
               <span
-                className="h-9 w-9 rounded-lg border border-border"
-                style={{ backgroundColor: c.hex }}
-                aria-hidden
-              />
-              <span>
-                {c.name}
-                <span className="block font-mono-tech text-muted">{c.hex}</span>
+                className="text-4xl"
+                style={{ fontFamily: `"${f.name}", sans-serif`, fontWeight: f.weight ?? 400 }}
+              >
+                {f.name}
               </span>
+              <span className="mt-2 text-xs text-neutral-600">{f.usage}</span>
             </div>
           ))}
         </div>
       ) : null}
-
-      {block.images?.length ? (
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          {block.images.map((src, i) => (
-            <Image
-              key={src}
-              src={src}
-              alt={`${name} — ${block.title} ${i + 1}`}
-              width={1200}
-              height={800}
-              className="w-full rounded-xl border border-border object-cover"
-            />
+      {block.colors?.length ? (
+        <ul
+          aria-label="Color palette"
+          style={{ '--cols': block.colors.length } as React.CSSProperties}
+          className="mt-4 grid grid-cols-3 overflow-hidden rounded-xl border border-border sm:grid-cols-3 xl:[grid-template-columns:repeat(var(--cols),minmax(0,1fr))]"
+        >
+          {block.colors.map(c => (
+            <li
+              key={c.hex}
+              className="flex h-36 min-w-0 flex-col justify-end gap-1 p-4 leading-tight ring-1 ring-inset ring-white/5"
+              style={{ backgroundColor: c.hex, color: textOn(c.hex) }}
+            >
+              <span className="font-mono-tech text-[13px] uppercase tracking-wide">{c.hex}</span>
+              <span className="truncate text-[13px] font-medium">{c.name}</span>
+            </li>
           ))}
-        </div>
+        </ul>
       ) : null}
     </div>
   );
@@ -135,6 +204,10 @@ export default async function CaseStudyPage({ params }: Props) {
   const renderSection = (key: CaseSectionKey) => {
     const s = SECTIONS.find(x => x.key === key)!;
     if (!has(key)) return null;
+
+    const blocks = cs!.sections[key]!;
+    const flags = fullWidthFlags(blocks);
+
     return (
       <section key={key} id={key} className="mt-12 scroll-mt-24">
         <p className="font-mono-tech text-sm text-accent">
@@ -142,8 +215,8 @@ export default async function CaseStudyPage({ params }: Props) {
         </p>
         <h3 className="mt-2 font-display text-2xl font-bold sm:text-3xl">{s.title}</h3>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          {cs!.sections[key]!.map(block => (
-            <Block key={block.title} block={block} name={project.name} />
+          {blocks.map((block, i) => (
+            <Block key={block.title} block={block} name={project.name} full={flags[i]} />
           ))}
         </div>
       </section>
@@ -162,7 +235,8 @@ export default async function CaseStudyPage({ params }: Props) {
       icon: <BehanceIcon className="h-7 w-7 text-foreground" />,
       title: 'Behance',
       sub: 'Full presentation',
-    },  {
+    },
+    {
       href: project.repo,
       icon: <GithubIcon size={26} aria-hidden />, // import { Github } from "lucide-react"
       title: 'Source Code',
@@ -174,13 +248,12 @@ export default async function CaseStudyPage({ params }: Props) {
       title: 'Live Website',
       sub: 'Try it yourself',
     },
-
   ].filter(l => l.href);
   const meta = [
-    { label: 'Role', value: cs?.role },
-    { label: 'Year', value: project.year },
-    { label: 'Duration', value: cs?.duration },
-    { label: 'Tools', value: cs?.tools?.join(', ') },
+    { label: 'Role', value: cs?.role, icon: UserRound },
+    { label: 'Year', value: project.year, icon: CalendarDays },
+    { label: 'Duration', value: cs?.duration, icon: Clock3 },
+    { label: 'Tools', value: cs?.tools?.join(', '), icon: Wrench },
   ].filter(m => m.value);
 
   return (
@@ -190,9 +263,9 @@ export default async function CaseStudyPage({ params }: Props) {
         <main className="px-6 py-15   ">
           <Link
             href="/#portfolio"
-            className="inline-flex items-center gap-2 text-sm text-muted hover:text-foreground sticky top-4 rounded-xl border border-border  bg-surface px-4 py-2 transition-colors z-10"
+            className="inline-flex items-center gap-2 text-sm text-white hover:text-foreground sticky top-4 rounded-xl  backdrop-blur-sm  bg-accent-dim/50 hover:bg-accent-dim px-4 py-2 transition-colors z-10"
           >
-            <ArrowLeft className="text-accent" size={16} aria-hidden /> Back to portfolio
+            <ArrowLeft className=" text-accent" size={16} aria-hidden /> Back to portfolio
           </Link>
 
           <h1 className="mt-6 font-display text-4xl font-bold sm:text-3xl">{project.name}</h1>
@@ -201,7 +274,10 @@ export default async function CaseStudyPage({ params }: Props) {
           <dl className="mt-8 grid grid-cols-2 gap-4 rounded-2xl border border-border bg-surface p-5 sm:grid-cols-4">
             {meta.map(m => (
               <div key={m.label}>
-                <dt className="font-mono-tech text-xs text-muted">{m.label}</dt>
+                <dt className="flex items-center gap-2 font-mono-tech text-xs text-muted">
+                  <m.icon size={14} className="text-accent" aria-hidden />
+                  {m.label}
+                </dt>
                 <dd className="mt-1 text-sm font-medium">{m.value}</dd>
               </div>
             ))}
@@ -212,7 +288,7 @@ export default async function CaseStudyPage({ params }: Props) {
             alt={project.name}
           />
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 grid-cols-2 lg:grid-cols-4">
             {links.map(({ href, icon, title, sub }) => (
               <a
                 key={title}
