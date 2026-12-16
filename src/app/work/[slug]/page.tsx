@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import ImageCarousel from '@/components/ImageCarousel';
+import ArtworkGallery from '@/components/ArtworkGallery';
+
 import {
   ArrowLeft,
   ArrowRight,
@@ -12,7 +14,7 @@ import {
   UserRound,
   Wrench,
 } from 'lucide-react';
-import { hasCaseStudy, projects, type CaseBlock, type CaseSectionKey } from '@/lib/data';
+import { hasCaseStudy, projects,  type Artwork,type CaseBlock, type CaseSectionKey } from '@/lib/data';
 import Sidebar from '@/components/Sidebar';
 import { FigmaIcon, BehanceIcon } from '@/components/BrandIcons';
 import { GithubIcon } from '@/components/SocialIcons';
@@ -110,6 +112,14 @@ function Block({ block, name, full }: { block: CaseBlock; name: string; full: bo
     const b = parseInt(h.slice(4, 6), 16);
     return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.6 ? '#0b0f14' : '#ffffff';
   };
+  // Block images are plain paths, so give them a default 16:10 size for the viewer
+const toArtworks = (images: string[], label: string): Artwork[] =>
+  images.map((src, i) => ({
+    src,
+    alt: `${label} ${i + 1}`,
+    width: 1600,
+    height: 1000,
+  }));
   return (
     <div
       className={`rounded-2xl border border-border bg-surface p-5 ${full ? 'sm:col-span-2' : ''}`}
@@ -126,31 +136,14 @@ function Block({ block, name, full }: { block: CaseBlock; name: string; full: bo
         </ul>
       ) : null}
 
-      {block.images?.length ? (
-        <div className="mt-4 grid gap-4 grid-cols-2">
-          {block.images.map((src, i) => {
-            // with an odd count, the last image spans both columns so no gap is left
-            const last = block.images!.length % 2 === 1 && i === block.images!.length - 1;
-
-            return (
-              <div
-                key={src}
-                className={`relative overflow-hidden rounded-xl border border-border bg-surface-2 ${
-                  last ? 'aspect-[16/10] sm:col-span-2 sm:aspect-[21/9]' : 'aspect-[16/10]'
-                }`}
-              >
-                <Image
-                  src={src}
-                  alt={`${name} — ${block.title} ${i + 1}`}
-                  fill
-                  sizes="(min-width: 1024px) 45vw, 100vw"
-                  className="object-contain"
-                />
-              </div>
-            );
-          })}
-        </div>
-      ) : null}
+    {block.images?.length ? (
+  <div className="mt-4">
+    <ArtworkGallery
+      layout="grid"
+      artworks={toArtworks(block.images, `${name} — ${block.title}`)}
+    />
+  </div>
+) : null}
       {block.fonts?.length ? (
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           {block.fonts.map(f => (

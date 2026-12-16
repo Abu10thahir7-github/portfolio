@@ -34,7 +34,7 @@ export default function Resume() {
       className="border-b grid-bg border-border  sm:px-10 lg:px-16"
     >
       <header className="md:mb-12 px-6 pt-15">
-        <p className="font-mono-tech text-sm text-accent">02 · Background</p>
+        <p className="font-mono-tech text-sm text-accent">03 · Background</p>
         <h2 id="resume-heading" className="mt-2 font-display text-4xl font-bold sm:text-3xl">
           My <span className="text-accent">Resume</span>
         </h2>

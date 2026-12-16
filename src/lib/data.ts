@@ -188,7 +188,7 @@ export const skills = {
   ],
 };
 
-export type Category = 'UI/UX' | 'Web' | 'Freelance' | 'Learning';
+export type Category = 'UI/UX' | 'Web' | 'Graphic Design' | 'Freelance' | 'Learning';
 export type FontSample = {
   name: string; // any Google Font name, exactly as spelled on fonts.google.com
   usage: string;
@@ -203,6 +203,21 @@ export type CaseBlock = {
   fonts?: FontSample[]; // new
 };
 
+export type GraphicType =
+  | 'Poster Design'
+  | 'Social Media Design'
+  | 'Promotional Graphics'
+  | 'Advertising Creatives'
+  | 'Typography & Creative Graphics'
+  | 'Branding & Visual Identity';
+
+export type Artwork = {
+  src: string;
+  alt: string;
+  width: number;    // real pixel size of the file, keeps the aspect ratio exact
+  height: number;
+  caption?: string;
+};
 export type CaseSectionKey =
   | 'overview'
   | 'research'
@@ -211,7 +226,8 @@ export type CaseSectionKey =
   | 'prototype'
   | 'development'
   | 'deployment'
-  | 'conclusion';
+  | 'conclusion'| 'gIntro' | 'gObjectives' | 'gDirection' | 'gInspiration' | 'gProcess'
+  | 'gStyle' | 'gComposition' | 'gDesigns' | 'gOutcome';
 
 export type StackGroup = { group: string; items: string[] };
 export type CaseStudy = {
@@ -237,6 +253,8 @@ export type Project = {
   caseStudy?: CaseStudy; // Behance presentation
   gallery?: string[];
   repo?: string; // GitHub link, useful for learning projects
+   graphicType?: GraphicType;
+  artworks?: Artwork[];
 };
 export const projects: Project[] = [
   {
@@ -1904,6 +1922,741 @@ export const projects: Project[] = [
       },
     },
   },
+ {
+  slug: 'cheerakuzhy-fuels-republic-day',
+  name: 'Republic Day Poster — Cheerakuzhy Fuels',
+  image: '/images/graphic-design/cheerakuzhy-fuels-republic-day.png',
+  description:
+    'Social media poster for Cheerakuzhy Fuels, an HP fuel station, created as a Republic Day greeting for 26th January.',
+  categories: ['Graphic Design', 'Freelance'],
+  graphicType: 'Social Media Design',
+  color: '#f97316',
+  year: '2025',                       // TODO: confirm the year it was posted
+  featured: false,
+
+  artworks: [
+    {
+      src: '/images/graphic-design/cheerakuzhy-fuels-republic-day.png',
+      alt: 'Happy Republic Day poster for Cheerakuzhy Fuels showing the Indian flag flying in front of India Gate',
+      width: 1080,                    // TODO: real pixel width of your file
+      height: 1350,                   // TODO: real pixel height of your file
+      caption: 'Republic Day greeting · 26th January',
+    },
+  ],
+
+  caseStudy: {
+    role: 'Graphic Designer',
+    tools: [],                        // TODO: e.g. ['Photoshop', 'Illustrator'], only what you used
+
+    sections: {
+      gIntro: [
+        {
+          title: 'About the Project',
+          text: 'A Republic Day social media poster designed for Cheerakuzhy Fuels, an HP fuel station, as a client project.',
+        },
+        { title: 'Client', list: ['Cheerakuzhy Fuels (HP fuel station)'] },
+      ],
+
+      gDirection: [
+        {
+          title: 'Creative Direction',
+          text: 'A patriotic, celebratory look built around the Indian flag and India Gate, with a soft sky-blue background and tricolor accents.',
+        },
+      ],
+
+      gComposition: [
+        {
+          title: 'Visual Composition',
+          list: [
+            '**Header:** a tricolor banner across the top',
+            '**Headline:** "Happy Republic Day" with the date, 26th January, and a short tagline',
+            '**Focal point:** the Indian flag flying in front of India Gate',
+            '**Branding:** a blue footer panel in the bottom-right corner with the HP logo and the fuel station name',
+          ],
+        },
+      ],
+
+      // gObjectives, gInspiration, gProcess, gStyle, gOutcome:
+      // add only when you have real details, for example:
+      // gStyle: [
+      //   { title: 'Color Palette', colors: [{ name: 'Saffron', hex: '#TODO' }] },
+      //   { title: 'Typography System', fonts: [{ name: 'TODO', usage: 'Headline' }] },
+      // ],
+    },
+  },
+},
+  {
+  slug: 'cheerakuzhy-fuels-festival-posters',
+  name: 'Cheerakuzhy Fuels — Festival Posters',
+  image: '/images/graphic-design/Merry-Christmas-HappyNewYear-Post.png',   // cover: pick the stronger of the two
+  description:
+    'Festival greeting posters for Cheerakuzhy Fuels, an HP fuel station, created for Republic Day and Christmas & New Year.',
+  categories: ['Graphic Design', 'Freelance'],
+  graphicType: 'Social Media Design',
+  color: '#f97316',
+  year: '2025',                       // TODO: confirm the year
+  featured: false,
+
+  artworks: [
+    {
+      src: '/images/graphic-design/Merry-Christmas-HappyNewYear-Post.png',
+      alt: 'Happy Republic Day poster showing the Indian flag flying in front of India Gate',
+      width: 1080,                    // TODO: real pixel size of the file
+      height: 1350,
+      caption: 'Republic Day · 26th January',
+    },
+
+  ],
+
+  caseStudy: {
+    role: 'Graphic Designer',
+    tools: [],                        // TODO: only what you used, e.g. ['Photoshop', 'Illustrator']
+
+    sections: {
+      gIntro: [
+        {
+          title: 'About the Project',
+          text: 'A set of festival greeting posters for Cheerakuzhy Fuels, an HP fuel station, made for social media as client work.',
+        },
+        { title: 'Client', list: ['Cheerakuzhy Fuels (HP fuel station)'] },
+        { title: 'Posters', list: ['Republic Day, 26th January', 'Christmas & Happy New Year'] },
+      ],
+
+      gDirection: [
+        {
+          title: 'Creative Direction',
+          list: [
+            '**Republic Day:** a patriotic look built around the Indian flag and India Gate, with a soft sky-blue background and tricolor accents',
+            '**Christmas:** a warm, festive look with a rose-pink gradient, layered pine-tree silhouettes, snowflakes, and Santa with a reindeer as the focal point',
+          ],
+        },
+      ],
+
+      gComposition: [
+        {
+          title: 'Visual Composition',
+          list: [
+            '**Republic Day:** headline and date at the top, the flag and India Gate as the focal point, branding panel in the bottom-right corner',
+            '**Christmas:** greeting headline in the upper half, a short message beneath it, and Santa with the reindeer on a hill in the lower center',
+            'Portrait format for social media feeds',
+          ],
+        },
+      ],
+
+      // gObjectives, gInspiration, gProcess, gStyle, gOutcome:
+      // add only when you have real details.
+    },
+  },
+},
+
+{
+  slug: 'save-the-nikkah-date',
+  name: 'Save the Nikkah Date',
+  image: '/images/graphic-design/nikkah-poster.png',
+  description:
+    'An elegant Nikkah date announcement design featuring traditional Islamic-inspired decorative elements, golden typography and a deep plum background.',
+  categories: ['Graphic Design'],
+  graphicType: 'Typography & Creative Graphics',
+  color: '#321333',
+  year: '2025',
+  featured: false,
+
+  artworks: [
+    {
+      src: '/images/graphic-design/nikkah-poster.png',
+      alt: 'Save the Nikkah Date invitation for Fasna and Abdul Salim, featuring gold typography, Islamic ornamental patterns and a deep plum background.',
+      width: 573,
+      height: 803,
+      caption: 'Save the Nikkah Date — Fasna & Abdul Salim',
+    },
+  ],
+
+  caseStudy: {
+    role: 'Graphic Designer',
+    tools: [],
+
+    sections: {
+      gIntro: [
+        {
+          title: 'About the Project',
+          text: 'A traditional and elegant Save the Nikkah Date invitation designed to announce the upcoming wedding celebration of Fasna and Abdul Salim.',
+        },
+        {
+          title: 'Project Details',
+          list: [
+            'Design Type: Nikkah Date Announcement',
+            'Names: Fasna & Abdul Salim',
+            'Date: 27th July 2025',
+            'Day: Sunday',
+            'Time: 11:00 AM',
+          ],
+        },
+      ],
+
+      gDirection: [
+        {
+          title: 'Creative Direction',
+          text: 'The visual direction focuses on elegance, tradition and simplicity, combining Islamic-inspired ornamental patterns with a rich plum background and warm golden typography.',
+        },
+        {
+          title: 'Design Approach',
+          list: [
+            'Elegant and traditional visual style',
+            'Islamic-inspired decorative ornaments',
+            'Gold-colored typography for a premium appearance',
+            'Deep plum background for contrast',
+            'Romantic handwritten lettering for the main announcement',
+          ],
+        },
+      ],
+
+      gComposition: [
+        {
+          title: 'Visual Composition',
+          list: [
+            'Arabic Bismillah positioned at the top',
+            'Decorative golden patterns framing the corners',
+            'Central Save the Nikkah Date headline',
+            'Couple names highlighted using elegant script typography',
+            'Event date and time placed near the bottom',
+            'Portrait-oriented invitation layout',
+          ],
+        },
+      ],
+
+      gStyle: [
+        {
+          title: 'Color Palette',
+          colors: [
+            { name: 'Deep Plum', hex: '#240D27' },
+            { name: 'Antique Gold', hex: '#B58A55' },
+            { name: 'Warm Gold', hex: '#D2A66B' },
+            { name: 'Soft White', hex: '#F5EDF5' },
+          ],
+        },
+        {
+          title: 'Typography',
+          list: [
+            'Elegant script typography for the couple names',
+            'Handwritten display lettering for the main headline',
+            'Traditional Arabic typography for Bismillah',
+            'Clean sans-serif typography for event details',
+          ],
+        },
+      ],
+
+      gOutcome: [
+        {
+          title: 'Final Outcome',
+          text: 'A refined Nikkah date announcement that combines traditional Islamic-inspired decoration, elegant typography and a warm gold-on-plum color palette.',
+          images: [
+            '/images/graphic-design/nikkah-poster.png',
+          ],
+        },
+      ],
+    },
+  },
+},
+
+{
+  slug: 'webforges-website-development-posters',
+  name: 'WebForges — Promotional Designs',
+  image: '/images/graphic-design/Webforges-Services-Post.png',
+  description:
+    'A collection of promotional graphic designs for WebForges, communicating website development services, responsive design and digital solutions through clean layouts and bold yellow-and-black visuals.',
+  categories: ['Graphic Design'],
+  graphicType: 'Advertising Creatives',
+  color: '#F6BC17',
+  year: '2025',
+  featured: false,
+
+  artworks: [
+    {
+      src: '/images/graphic-design/Webforges-Services-Post.png',
+      alt: 'WebForges website development promotional poster featuring a website illustration, yellow and black typography, and responsive design messaging.',
+      width: 542,
+      height: 686,
+      caption: 'Website Development Promotion',
+    },
+    {
+      src: '/images/graphic-design/Webforges-Services-Post-2.png',
+      alt: 'WebForges promotional graphic presenting website development, redesign, maintenance and ecommerce services.',
+      width: 572,
+      height: 697,
+      caption: 'Website Services Promotion',
+    },
+  ],
+
+  caseStudy: {
+    role: 'Graphic Designer',
+    tools: [],
+
+    sections: {
+      gIntro: [
+        {
+          title: 'About the Project',
+          text: 'A promotional graphic design collection created for WebForges to introduce its website development services and communicate the value of having a professional online presence.',
+        },
+        {
+          title: 'Client / Brand',
+          list: [
+            'WebForges',
+            'Website: https://dev.webforges.site',
+          ],
+        },
+        {
+          title: 'Design Deliverables',
+          list: [
+            'Website development promotional poster',
+            'Website services promotional poster',
+            'Digital marketing graphics',
+          ],
+        },
+      ],
+
+      gDirection: [
+        {
+          title: 'Creative Direction',
+          text: 'The visual direction focuses on simplicity, clarity and a friendly digital identity. Yellow is used as the main brand accent, supported by white backgrounds, dark typography and website-related illustrations.',
+        },
+        {
+          title: 'Design Approach',
+          list: [
+            'Clean and approachable visual style',
+            'Bold headlines to communicate key messages',
+            'Website illustrations to explain services visually',
+            'Yellow accents for brand recognition',
+            'Clear presentation of services and contact information',
+          ],
+        },
+      ],
+
+      gComposition: [
+        {
+          title: 'Visual Composition',
+          list: [
+            'Large website development headline',
+            'Website illustration as the main visual element',
+            'Supporting message about responsive design',
+            'Service cards highlighting website solutions',
+            'Contact information and website URL positioned at the bottom',
+            'Portrait-oriented promotional layouts',
+          ],
+        },
+      ],
+
+      gStyle: [
+        {
+          title: 'Color Palette',
+          colors: [
+            { name: 'WebForges Yellow', hex: '#F6BC17' },
+            { name: 'White', hex: '#FFFFFF' },
+            { name: 'Dark Charcoal', hex: '#262626' },
+            { name: 'Light Gray', hex: '#F4F4F4' },
+          ],
+        },
+        {
+          title: 'Typography & Visual Elements',
+          list: [
+            'Bold sans-serif display typography',
+            'Readable supporting text',
+            'Yellow and dark text contrast',
+            'Website and coding illustrations',
+            'Rounded service cards and outlined elements',
+          ],
+        },
+      ],
+
+      gOutcome: [
+        {
+          title: 'Final Designs',
+          text: 'Two promotional graphics presenting WebForges website development capabilities, responsive design approach and available digital services.',
+          images: [
+            '/images/graphic-design/Webforges-Services-Post.png',
+            '/images/graphic-design/Webforges-Services-Post-2.png',
+          ],
+        },
+      ],
+    },
+  },
+},
+
+
+{
+  slug: 'cheerakuzhy-fuels-christmas-new-year-campaign',
+  name: 'Cheerakuzhy Fuels — Christmas & New Year Campaign',
+  image: '/images/graphic-design/xmas-newyear-offer-flex.png',
+  description:
+    'A festive promotional design collection for Cheerakuzhy Fuels, combining Christmas greetings, New Year celebrations and a seasonal customer reward campaign through vibrant red, black and gold visuals.',
+  categories: ['Graphic Design', 'Freelance'],
+  graphicType: 'Promotional Graphics',
+  color: '#B50912',
+  year: '2025',
+  featured: false,
+
+  artworks: [
+    {
+      src: '/images/graphic-design/xmas-newyear-offer-flex.png',
+      alt: 'Cheerakuzhy Fuels Christmas and New Year 2025-26 promotional poster with a red background, Christmas gift box, Santa Claus and festive decorations.',
+      width: 547,
+      height: 543,
+      caption: 'Christmas & New Year — Festival Promotion',
+    },
+    {
+      src: '/images/graphic-design/xmas-newyear-offer-Post.png',
+      alt: 'Cheerakuzhy Fuels 101 prizes Christmas campaign poster featuring promotional details, Santa Claus, grand prizes and daily winners.',
+      width: 467,
+      height: 830,
+      caption: '101 Prizes — Customer Reward Campaign',
+    },
+    {
+      src: '/images/graphic-design/xmas-newyear-offer-card.png',
+      alt: 'Cheerakuzhy Fuels Christmas greeting artwork featuring Santa Claus, Christmas tree decorations, ornaments and a festive white background.',
+      width: 557,
+      height: 396,
+      caption: 'Christmas Greeting Creative',
+    },
+  ],
+
+  caseStudy: {
+    role: 'Graphic Designer',
+    tools: [],
+
+    sections: {
+      gIntro: [
+        {
+          title: 'About the Project',
+          text: 'A Christmas and New Year promotional design collection created for Cheerakuzhy Fuels, an HP fuel station. The campaign combines festive greetings with a seasonal customer reward promotion for the 2025–26 celebration.',
+        },
+        {
+          title: 'Client',
+          list: [
+            'Cheerakuzhy Fuels',
+            'HP Fuel Station',
+          ],
+        },
+        {
+          title: 'Design Deliverables',
+          list: [
+            'Christmas and New Year promotional poster',
+            '101 Prizes customer reward campaign poster',
+            'Christmas greeting creative',
+          ],
+        },
+        {
+          title: 'Campaign Period',
+          text: 'December 1–31, 2025',
+        },
+      ],
+
+      gDirection: [
+        {
+          title: 'Creative Direction',
+          text: 'The campaign uses a festive visual direction with rich red and black backgrounds, golden accents, Christmas illustrations and prominent brand placement to create a recognizable seasonal identity.',
+        },
+        {
+          title: 'Design Approach',
+          list: [
+            'Festive Christmas and New Year theme',
+            'Red and gold color combinations',
+            'Santa Claus, reindeer and gift illustrations',
+            'Strong promotional headlines',
+            'Clear presentation of campaign information',
+            'Consistent Cheerakuzhy Fuels branding',
+          ],
+        },
+      ],
+
+      gComposition: [
+        {
+          title: 'Visual Composition',
+          list: [
+            'Christmas poster: central gift box with greeting typography and festive decorations',
+            'Campaign poster: structured information sections highlighting the 101-prize promotion',
+            'Christmas greeting: Santa Claus and Christmas tree decorations as the main visual elements',
+            'Brand logo positioned prominently',
+            'Portrait and landscape compositions for different promotional creatives',
+          ],
+        },
+      ],
+
+      gStyle: [
+        {
+          title: 'Color Palette',
+          colors: [
+            { name: 'Christmas Red', hex: '#B50912' },
+            { name: 'Deep Black', hex: '#080808' },
+            { name: 'Festive Gold', hex: '#E9B83F' },
+            { name: 'Warm White', hex: '#FFF8EF' },
+            { name: 'Dark Green', hex: '#17452B' },
+          ],
+        },
+        {
+          title: 'Visual Elements',
+          list: [
+            'Bold Malayalam and English typography',
+            'Christmas trees and ornaments',
+            'Santa Claus and reindeer illustrations',
+            'Gift boxes and golden decorations',
+            'Promotional information panels',
+            'Brand logo and contact details',
+          ],
+        },
+      ],
+
+      gOutcome: [
+        {
+          title: 'Final Designs',
+          text: 'A three-piece festive campaign collection presenting Christmas greetings, seasonal promotional information and customer reward messaging for Cheerakuzhy Fuels.',
+          images: [
+            '/images/graphic-design/xmas-newyear-offer-flex.png',
+            '/images/graphic-design/xmas-newyear-offer-Post.png',
+            '/images/graphic-design/xmas-newyear-offer-card.png',
+          ],
+        },
+      ],
+    },
+  },
+},
+
+{
+  slug: 'webforges-website-design-poster',
+  name: 'WebForges — Website Design Poster',
+  image: '/images/graphic-design/Webforges-Services-Post-3.png',
+  description:
+    'A promotional poster for WebForges highlighting website design services through bold typography, a modern laptop mockup and a distinctive green visual theme.',
+  categories: ['Graphic Design'],
+  graphicType: 'Branding & Visual Identity',
+  color: '#075B35',
+  year: 'Not specified',
+  featured: true,
+
+  artworks: [
+    {
+      src: '/images/graphic-design/Webforges-Services-Post-3.png',
+      alt: 'WebForges website design promotional poster featuring bold black and white typography, a green background and laptop mockup displaying design work.',
+      width: 726,
+      height: 1050,
+      caption: 'Website Design — Promotional Poster',
+    },
+  ],
+
+  caseStudy: {
+    role: 'Graphic Designer',
+    tools: [],
+
+    sections: {
+      gIntro: [
+        {
+          title: 'About the Project',
+          text: 'A promotional poster designed for WebForges to showcase its website design services and encourage potential clients to explore the brand online.',
+        },
+        {
+          title: 'Client / Brand',
+          list: [
+            'WebForges',
+            'Website: https://dev.webforges.site',
+          ],
+        },
+        {
+          title: 'Design Deliverable',
+          list: [
+            'Website Design Promotional Poster',
+          ],
+        },
+      ],
+
+      gDirection: [
+        {
+          title: 'Creative Direction',
+          text: 'The visual concept uses a modern digital-agency aesthetic, combining a rich green background, bold typography and a laptop mockup to communicate website design services.',
+        },
+        {
+          title: 'Design Approach',
+          list: [
+            'Minimal and modern visual style',
+            'Strong website design headline',
+            'Green background for visual identity',
+            'Laptop mockup showcasing website design visuals',
+            'Clear call-to-action directing viewers to the website',
+          ],
+        },
+      ],
+
+      gComposition: [
+        {
+          title: 'Visual Composition',
+          list: [
+            'Large WEBSITE headline at the top',
+            'DESIGN headline positioned over the green visual area',
+            'Laptop mockup as the main focal point',
+            'Abstract 3D decorative element',
+            'Get in Touch call-to-action',
+            'Website URL and brand logo placement',
+            'Portrait-oriented poster layout',
+          ],
+        },
+      ],
+
+      gStyle: [
+        {
+          title: 'Color Palette',
+          colors: [
+            { name: 'Deep Green', hex: '#075B35' },
+            { name: 'Black', hex: '#080808' },
+            { name: 'White', hex: '#FFFFFF' },
+            { name: 'Light Green', hex: '#D8E9CE' },
+          ],
+        },
+        {
+          title: 'Typography & Visual Elements',
+          list: [
+            'Bold sans-serif display typography',
+            'High-contrast black and white text',
+            'Laptop and website design mockup',
+            'Minimal decorative 3D element',
+            'Clean call-to-action component',
+          ],
+        },
+      ],
+
+      gOutcome: [
+        {
+          title: 'Final Design',
+          text: 'A modern promotional poster that communicates WebForges website design services through a clear headline, digital mockup and recognizable green visual identity.',
+          images: [
+            '/images/graphic-design/Webforges-Services-Post-3.png',
+          ],
+        },
+      ],
+    },
+  },
+},
+
+{
+  slug: 'webforges-website-services-poster',
+  name: 'WebForges — Website Services Poster',
+  image: '/images/graphic-design/Webforges-Services-Post-4.png',
+  description:
+    'A modern promotional poster for WebForges showcasing professional website services through bold typography, glowing green visuals and a minimal dark aesthetic.',
+  categories: ['Graphic Design'],
+  graphicType: 'Advertising Creatives',
+  color: '#08D65B',
+  year: 'Not specified',
+  featured: true,
+
+  artworks: [
+    {
+      src: '/images/graphic-design/Webforges-Services-Post-4.png',
+      alt: 'WebForges professional website services poster with a black background, glowing green graphics, English and Malayalam typography, and website service information.',
+      width: 677,
+      height: 837,
+      caption: 'Professional Website Services — Promotional Poster',
+    },
+    {
+      src: '/images/graphic-design/Webforges-Services-Post-5-Ad.png',
+      alt: 'WebForges professional website services poster with a black background, glowing green graphics, English and Malayalam typography, and website service information.',
+      width: 677,
+      height: 837,
+      caption: 'Professional Website Services — Promotional Poster',
+    },
+  ],
+
+  caseStudy: {
+    role: 'Graphic Designer',
+    tools: [],
+
+    sections: {
+      gIntro: [
+        {
+          title: 'About the Project',
+          text: 'A promotional graphic designed for WebForges to introduce its professional website development services and encourage potential clients to get in touch.',
+        },
+        {
+          title: 'Client / Brand',
+          list: [
+            'WebForges',
+            'Website: https://dev.webforges.site',
+          ],
+        },
+        {
+          title: 'Design Deliverable',
+          list: [
+            'Website Services Promotional Poster',
+          ],
+        },
+      ],
+
+      gDirection: [
+        {
+          title: 'Creative Direction',
+          text: 'The design follows a bold, modern digital aesthetic using a dark background, vibrant green glowing elements and bilingual messaging to communicate website services.',
+        },
+        {
+          title: 'Design Approach',
+          list: [
+            'Dark and minimal visual direction',
+            'Neon green accent effects',
+            'Clear promotional headline',
+            'English and Malayalam typography',
+            'Service-focused content presentation',
+            'Visible contact details and website URL',
+          ],
+        },
+      ],
+
+      gComposition: [
+        {
+          title: 'Visual Composition',
+          list: [
+            'Large headline in the upper section',
+            'Glowing green abstract graphics as visual accents',
+            'Website services and descriptions arranged in the center',
+            'Arrow graphics highlighting key visual elements',
+            'Malayalam promotional message near the bottom',
+            'Contact number and website URL in the footer',
+            'Portrait-oriented poster layout',
+          ],
+        },
+      ],
+
+      gStyle: [
+        {
+          title: 'Color Palette',
+          colors: [
+            { name: 'Black', hex: '#101010' },
+            { name: 'Neon Green', hex: '#08D65B' },
+            { name: 'Bright Green', hex: '#00FF50' },
+            { name: 'White', hex: '#FFFFFF' },
+            { name: 'Gray', hex: '#888888' },
+          ],
+        },
+        {
+          title: 'Typography & Visual Elements',
+          list: [
+            'Clean sans-serif headline typography',
+            'Malayalam display typography',
+            'Glowing green abstract effects',
+            'Minimal line separators',
+            'Directional arrow graphics',
+          ],
+        },
+      ],
+
+      gOutcome: [
+        {
+          title: 'Final Design',
+          text: 'A dark-themed promotional poster presenting WebForges website services with strong visual contrast, bilingual communication and clear contact information.',
+          images: [
+            '/images/graphic-design/Webforges-Services-Post-4.png',
+            '/images/graphic-design/Webforges-Services-Post-5-Ad.png',
+          ],
+        },
+      ],
+    },
+  },
+},
+
 ];
 
 export const nav = [
@@ -1916,4 +2669,7 @@ export const nav = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export const hasCaseStudy = (p: Project) => p.categories.includes('UI/UX') || !!p.caseStudy;
+export const hasCaseStudy = (p: Project) =>
+  p.categories.includes('UI/UX') || !!p.caseStudy || !!p.artworks?.length;
+
+export const isGraphic = (p: Project) => p.categories.includes('Graphic Design');

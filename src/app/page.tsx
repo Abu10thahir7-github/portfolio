@@ -14,8 +14,8 @@ export default function Home() {
       <main id="main-content" className="min-w-0 flex-1">
         <Hero />
         <About />
-        <Resume />
         <Portfolio />
+        <Resume />
         <FreeToolsSection />
         <WeProvideServices />
         <Contact />
