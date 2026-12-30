@@ -6,6 +6,7 @@ import Portfolio from "@/components/Portfolio";
 import Contact from "@/components/Contact";
 import FreeToolsSection from "@/components/FreeTools";
 import WeProvideServices from "@/components/WeProvideServices";
+import Platforms from "@/components/Platforms";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
         <About />
         <Portfolio />
         <Resume />
+        <Platforms />
         <FreeToolsSection />
         <WeProvideServices />
         <Contact />

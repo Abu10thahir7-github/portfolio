@@ -75,17 +75,17 @@ export default async function GraphicWorkPage({ params }: Props) {
     <div className="flex min-h-screen">
       <Sidebar />
       <div className="min-w-0 flex-1">
-        <main>
+        <main>   <Link
+                href="/#portfolio"
+                className="inline-flex items-center gap-2 text-sm text-white hover:text-foreground sticky top-4 rounded-xl  backdrop-blur-sm  bg-accent-dim/50 hover:bg-accent-dim px-4 py-2 transition-colors z-10"
+              >
+                <ArrowLeft className="text-accent" size={16} aria-hidden /> Back to portfolio
+              </Link>
           {/* Hero */}
           <header className="relative overflow-hidden border-b border-border px-6 pb-10 pt-8 sm:px-10">
 
             <div className="relative">
-              <Link
-                href="/#portfolio"
-                className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-4 py-2 text-sm text-muted transition-colors hover:text-foreground"
-              >
-                <ArrowLeft className="text-accent" size={16} aria-hidden /> Back to portfolio
-              </Link>
+
 
               {project.graphicType && (
                 <p className="mt-8">
@@ -135,7 +135,7 @@ export default async function GraphicWorkPage({ params }: Props) {
           {jump.length > 1 && (
             <nav
               aria-label="Page sections"
-              className="mx-6 mt-6 flex gap-2 overflow-auto w-fit rounded-full border border-border bg-surface p-1.5 sm:mx-10"
+              className="my-5 flex gap-2 overflow-auto rounded-full border border-border bg-surface p-1.5"
             >
               {jump.map(j => (
                 <a
@@ -151,7 +151,7 @@ export default async function GraphicWorkPage({ params }: Props) {
 
           {/* The work comes first */}
           {(artworks.length > 0 || designBlocks.length > 0) && (
-            <section id="gDesigns" className="scroll-mt-24 px-6 py-12 sm:px-10">
+            <section id="gDesigns" className="scroll-mt-24 px-6 py-5 sm:px-10">
               <div className="mb-6 flex items-end justify-between gap-4">
                 <h2 className="font-display text-2xl font-bold sm:text-3xl">Final designs</h2>
                 {artworks.length > 0 && (

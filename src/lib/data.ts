@@ -12,11 +12,12 @@ export const site = {
     github: 'https://github.com/Abu10thahir7-github',
     linkedin: 'https://www.linkedin.com/in/abuthahir-es/',
     twitter: 'https://twitter.com/',
-    instagram: 'https://www.instagram.com/abuthahir.dev/',
+    instagram: 'https://www.instagram.com/abuthahir.es/',
     whatsapp: 'https://wa.me/918921966269',
     facebook: 'https://www.facebook.com/',
     pinterest: 'https://in.pinterest.com/abu10thahir7',
     youtube: 'https://www.youtube.com/@abuflow-t1b',
+    behance: 'https://www.behance.net/abuthahir68',
   },
 };
 export const stats = [
@@ -180,8 +181,6 @@ export const skills = {
   engineering: [
     { name: 'Component Design' },
     { name: 'Reusable Components' },
-    { name: 'State Management' },
-    { name: 'API Integration' },
     { name: 'Clean Architecture' },
     { name: 'Performance Optimization' },
     { name: 'React Query' },

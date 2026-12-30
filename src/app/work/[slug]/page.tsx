@@ -253,7 +253,7 @@ export default async function CaseStudyPage({ params }: Props) {
     <div className="flex min-h-screen">
       <Sidebar />
       <main className="min-w-0 flex-1">
-        <main className="px-6 py-15   ">
+        <main className="px-3 md:px-6 py-15   ">
           <Link
             href="/#portfolio"
             className="inline-flex items-center gap-2 text-sm text-white hover:text-foreground sticky top-4 rounded-xl  backdrop-blur-sm  bg-accent-dim/50 hover:bg-accent-dim px-4 py-2 transition-colors z-10"
@@ -281,14 +281,14 @@ export default async function CaseStudyPage({ params }: Props) {
             alt={project.name}
           />
 
-          <div className="mt-8 grid gap-4 grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-1 grid-cols-3 lg:grid-cols-4">
             {links.map(({ href, icon, title, sub }) => (
               <a
                 key={title}
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-col items-center gap-2 rounded-2xl border border-border bg-surface p-6 text-center transition-colors hover:border-accent"
+                className="flex flex-col items-center gap-2 rounded-2xl border border-border bg-surface p-2 md:p-4 text-center transition-colors hover:border-accent"
               >
                 {icon}
                 <span className="font-semibold">{title}</span>

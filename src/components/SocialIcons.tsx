@@ -64,6 +64,7 @@ export function InstagramIcon({ size = 16, className }: IconProps) {
   );
 }
 
+
 export function WhatsappIcon({ size = 16, className }: IconProps) {
   return (
     <svg
